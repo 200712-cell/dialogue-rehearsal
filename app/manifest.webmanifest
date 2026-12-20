@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "对话排练室 · 先排练，再开口",
+  "short_name": "对话排练室",
+  "description": "把难开口的话，先在安全的地方说一遍。生成共同记忆与双方语气包，在本地排练一次重要对话。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#f2eee4",
+  "theme_color": "#f2eee4",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
