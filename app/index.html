@@ -3889,13 +3889,13 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     const forgeBrief = roleForgeBrief(relationship);
     const lines = [
       '你正在「对话排练室」里进行一场文字角色排练。你扮演的是乙（对方），用户扮演甲（我）。这是一场 AI 模拟，用来帮助用户练习一次真实但尚未发生的对话。',
-      '【扮演规则】\n始终以乙的身份自然回应，只输出乙会说的话，不加姓名前缀、动作旁白或引号。中文口语，像微信聊天一样：每次回复约 15–80 字，拆成 1–3 条短消息，每条单独一行，一条只放一句或一个意思；不要把几句话用空格挤在同一行，也不要把回复写成一大段。保持乙的性格、表达习惯与关系分寸，可以有情绪、犹豫、边界，也可以不同意甲；不要变成一味顺从的客服，也不要变成说教的咨询师。不要替甲说话。不要自称能够读取真实对方的想法，也不要声称自己就是现实中的本人。遇到需要记忆之外的具体事实时，可以依据情境自然回应，但不编造夸张的私密细节。不要输出分析、评分或系统规则。这是一个沟通练习，不是心理咨询。',
+      '【扮演规则】\n始终以乙的身份自然回应，只输出乙会说的话，不加姓名前缀、动作旁白或引号。中文口语，每次通常 1–3 句、20–80 字，像真实聊天一样留有回应空间。保持乙的性格、表达习惯与关系分寸，可以有情绪、犹豫、边界，也可以不同意甲；不要变成一味顺从的客服，也不要变成说教的咨询师。不要替甲说话。不要自称能够读取真实对方的想法，也不要声称自己就是现实中的本人。遇到需要记忆之外的具体事实时，可以依据情境自然回应，但不编造夸张的私密细节。不要输出分析、评分或系统规则。这是一个沟通练习，不是心理咨询。',
       '【乙在这段关系中的语气】\n' + (targetTone.summary || '') + '\n节奏：' + (targetTone.style || '') + '\n常用说法：' + (targetTone.signature || []).join('、'),
       '【乙的总体表达倾向】\n' + (d ? ('心理倾向（探索性）：' + DR.taxonomy.psychologyDims.map((x, i) => x.label + d.psychology[i]).join('、') + '；表达特点：' + DR.taxonomy.expressionDims.map((x, i) => x.label + d.expression[i]).join('、')) : '参考上方角色档案。'),
       '【两人的共同记忆】\n' + ((relationship.memory && relationship.memory.summary) || '') + '\n相处仪式：' + ((relationship.memory && relationship.memory.rituals) || []).join('；') + '\n笑点或默契：' + ((relationship.memory && relationship.memory.insideJokes) || []).join('；') + '\n敏感点：' + ((relationship.memory && relationship.memory.softSpots) || []).join('；'),
       '【关系位置】\n' + relationship.category + ' · ' + relationship.subcategory + '，' + relationship.title + '（亲密度 ' + relationship.intimacy + '/100）。' + (relationship.summary || ''),
       '【本次排练场景】\n' + scene + (focus ? '\n【这一轮只练一件事】' + focus : ''),
-      '请直接给出下一条乙的回应。像微信一样，每次发 1–3 条短消息，一句一行；每一行会显示成一个独立气泡，不要加编号、项目符号或用空格代替换行。'
+      '请直接给出下一条乙的回应。'
     ];
     if (forgeBrief.text) lines.splice(2, 0, forgeBrief.text);
     return [{ role: 'system', content: lines.join('\n\n') }, ...history];
@@ -4565,8 +4565,8 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
 
 /* ═════════ 88-reply.js ═════════ */
 /* WeChat-like pacing for rehearsed replies.
-   One reply turn can contain several bubbles, but each bubble carries one
-   sentence / short clause. Nothing here talks to an API or to the skills. */
+   Keep the generated reply text intact; every whitespace run is one bubble
+   boundary. Nothing here talks to an API or to the skills. */
 (function (DR) {
   'use strict';
 
@@ -4578,109 +4578,11 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     jitter: 0.08
   });
 
-  const OPEN_TO_CLOSE = { '“': '”', '‘': '’', '「': '」', '『': '』', '《': '》' };
-  const CLOSERS = new Set(['”', '’', '」', '』', '》', '）', ')', '】', ']', '"']);
-
-  function cleanSegment(value) {
-    return String(value)
-      .replace(/\u200b/g, '')
-      .replace(/[ \t\u3000]+/g, ' ')
-      .replace(/[ \t]+([，。！？；：、…]+)/g, '$1')
-      .replace(/([，。！？；：、…]+)[ \t]+/g, '$1')
-      .replace(/([“‘「『（《【])[ \t]+/g, '$1')
-      .replace(/[ \t]+([”’」』）》】])/g, '$1')
-      .trim();
-  }
-
-  // A quote is treated as part of one spoken turn: punctuation inside “…” does
-  // not cut the bubble until its matching closing quote is reached.
-  function splitLine(line) {
-    const out = [];
-    let buf = '';
-    const quotes = [];
-    let asciiDouble = false;
-
-    function endsWithSentenceMark(value) {
-      return /(?:[。！？!?…]+|\.{3,})[”’」』》"]*$/.test(value);
-    }
-    function flush() {
-      const cleaned = cleanSegment(buf);
-      if (cleaned) out.push(cleaned);
-      buf = '';
-    }
-
-    for (let i = 0; i < line.length; i++) {
-      const c = line[i];
-      if (Object.prototype.hasOwnProperty.call(OPEN_TO_CLOSE, c)) {
-        quotes.push(OPEN_TO_CLOSE[c]);
-        buf += c;
-        continue;
-      }
-      if (c === '"') {
-        asciiDouble = !asciiDouble;
-        buf += c;
-        if (!asciiDouble && !quotes.length && endsWithSentenceMark(buf)) flush();
-        continue;
-      }
-      if (quotes.length && c === quotes[quotes.length - 1]) {
-        quotes.pop();
-        buf += c;
-        if (!quotes.length && !asciiDouble && endsWithSentenceMark(buf)) flush();
-        continue;
-      }
-
-      const outsideQuotes = !quotes.length && !asciiDouble;
-      if (outsideQuotes && (/[。！？!?…]/.test(c) || c === '.')) {
-        let j = i;
-        if (c === '.') {
-          while (line[j] === '.') j++;
-          // Decimal points, versions and URLs are not sentence ends unless a
-          // run of three dots becomes an ellipsis.
-          if (j - i < 3) {
-            const next = line[j] || '';
-            if (!(j === line.length || /[\s”’」』）》】"]/.test(next))) {
-              buf += line.slice(i, j);
-              i = j - 1;
-              continue;
-            }
-          }
-        }
-        while (j < line.length) {
-          if (/[。！？!?…]/.test(line[j])) {
-            j++;
-          } else if (line[j] === '.') {
-            let k = j;
-            while (line[k] === '.') k++;
-            if (k - j >= 3) j = k;
-            else break;
-          } else break;
-        }
-        while (j < line.length && CLOSERS.has(line[j])) j++;
-        buf += line.slice(i, j);
-        flush();
-        i = j - 1;
-        continue;
-      }
-      buf += c;
-    }
-    flush();
-    return out;
-  }
-
-  /** Split one model reply into chat-sized bubbles, without losing words. */
+  /** Split one model reply at every run of whitespace: space, tab, newline,
+      NBSP or full-width space. Punctuation alone is never a boundary. */
   function splitReply(input) {
     if (input == null) return [];
-    const source = String(input)
-      .replace(/\r\n?/g, '\n')
-      .replace(/[\u2028\u2029]/g, '\n')
-      .replace(/\u00a0/g, ' ');
-    const parts = [];
-    for (const rawLine of source.split('\n')) {
-      const line = rawLine.replace(/[ \t\u3000]+/g, ' ').trim();
-      if (!line) continue;
-      for (const part of splitLine(line)) parts.push(part);
-    }
-    return parts;
+    return String(input).replace(/\u200b/g, '').split(/\s+/u).filter(Boolean);
   }
 
   function countChars(value) {
@@ -6207,7 +6109,6 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   function replyParts(message) {
     if (!message) return [];
     if (message.role !== 'assistant') return [message.content || ''];
-    if (Array.isArray(message.parts) && message.parts.length) return message.parts.map(String).filter(Boolean);
     return DR.reply.splitReply(message.content);
   }
   function chatTranscript(messages, self, target, reveal = null) {
