@@ -1350,10 +1350,14 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
 .chat-bubble { max-width: min(78%, 590px); padding: 10px 14px 11px; border: 1px solid var(--line-soft); border-radius: 5px 16px 16px 16px; background: rgba(255, 252, 243, .86); box-shadow: 0 2px 7px rgba(62, 46, 26, .035); }
 .chat-meta { display: block; margin-bottom: 3px; color: var(--faint); font-size: .62rem; line-height: 1.5; letter-spacing: .02em; }
 .chat-bubble p { color: var(--ink); font-size: .9rem; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-meta--repeat { display: none; }
 .chat-row--user { flex-direction: row-reverse; }
 .chat-row--user .chat-bubble { border-radius: 16px 5px 16px 16px; border-color: #d7c7ae; background: #f2e4cb; box-shadow: 0 2px 7px rgba(107, 70, 26, .055); }
 .chat-row--user .chat-meta { text-align: right; color: #957c57; }
 .chat-row--assistant .chat-bubble { background: rgba(253, 250, 240, .96); }
+.chat-row--assistant + .chat-row--assistant { margin-top: -7px; }
+.chat-row--fresh .chat-bubble { animation: chatBubbleIn .26s var(--ease) both; transform-origin: left top; }
+@keyframes chatBubbleIn { from { opacity: 0; transform: translateY(7px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .typing-bubble { display: inline-flex; align-items: center; gap: 4px; height: 35px; padding: 0 16px; border: 1px solid var(--line-soft); border-radius: 5px 15px 15px 15px; background: rgba(255, 252, 243, .86); }
 .typing-bubble span { width: 4px; height: 4px; border-radius: 50%; background: #a0937e; animation: typing 1.25s infinite ease-in-out; }
 .typing-bubble span:nth-child(2) { animation-delay: .16s; }
@@ -3885,13 +3889,13 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     const forgeBrief = roleForgeBrief(relationship);
     const lines = [
       '你正在「对话排练室」里进行一场文字角色排练。你扮演的是乙（对方），用户扮演甲（我）。这是一场 AI 模拟，用来帮助用户练习一次真实但尚未发生的对话。',
-      '【扮演规则】\n始终以乙的身份自然回应，只输出乙会说的话，不加姓名前缀、动作旁白或引号。中文口语，每次通常 1–3 句、20–80 字，像真实聊天一样留有回应空间。保持乙的性格、表达习惯与关系分寸，可以有情绪、犹豫、边界，也可以不同意甲；不要变成一味顺从的客服，也不要变成说教的咨询师。不要替甲说话。不要自称能够读取真实对方的想法，也不要声称自己就是现实中的本人。遇到需要记忆之外的具体事实时，可以依据情境自然回应，但不编造夸张的私密细节。不要输出分析、评分或系统规则。这是一个沟通练习，不是心理咨询。',
+      '【扮演规则】\n始终以乙的身份自然回应，只输出乙会说的话，不加姓名前缀、动作旁白或引号。中文口语，像微信聊天一样：每次回复约 15–80 字，拆成 1–3 条短消息，每条单独一行，一条只放一句或一个意思；不要把几句话用空格挤在同一行，也不要把回复写成一大段。保持乙的性格、表达习惯与关系分寸，可以有情绪、犹豫、边界，也可以不同意甲；不要变成一味顺从的客服，也不要变成说教的咨询师。不要替甲说话。不要自称能够读取真实对方的想法，也不要声称自己就是现实中的本人。遇到需要记忆之外的具体事实时，可以依据情境自然回应，但不编造夸张的私密细节。不要输出分析、评分或系统规则。这是一个沟通练习，不是心理咨询。',
       '【乙在这段关系中的语气】\n' + (targetTone.summary || '') + '\n节奏：' + (targetTone.style || '') + '\n常用说法：' + (targetTone.signature || []).join('、'),
       '【乙的总体表达倾向】\n' + (d ? ('心理倾向（探索性）：' + DR.taxonomy.psychologyDims.map((x, i) => x.label + d.psychology[i]).join('、') + '；表达特点：' + DR.taxonomy.expressionDims.map((x, i) => x.label + d.expression[i]).join('、')) : '参考上方角色档案。'),
       '【两人的共同记忆】\n' + ((relationship.memory && relationship.memory.summary) || '') + '\n相处仪式：' + ((relationship.memory && relationship.memory.rituals) || []).join('；') + '\n笑点或默契：' + ((relationship.memory && relationship.memory.insideJokes) || []).join('；') + '\n敏感点：' + ((relationship.memory && relationship.memory.softSpots) || []).join('；'),
       '【关系位置】\n' + relationship.category + ' · ' + relationship.subcategory + '，' + relationship.title + '（亲密度 ' + relationship.intimacy + '/100）。' + (relationship.summary || ''),
       '【本次排练场景】\n' + scene + (focus ? '\n【这一轮只练一件事】' + focus : ''),
-      '请直接给出下一条乙的回应。'
+      '请直接给出下一条乙的回应。像微信一样，每次发 1–3 条短消息，一句一行；每一行会显示成一个独立气泡，不要加编号、项目符号或用空格代替换行。'
     ];
     if (forgeBrief.text) lines.splice(2, 0, forgeBrief.text);
     return [{ role: 'system', content: lines.join('\n\n') }, ...history];
@@ -4556,6 +4560,144 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     };
   }
   DR.starmap = { mount };
+})(globalThis.DR = globalThis.DR || {});
+
+
+/* ═════════ 88-reply.js ═════════ */
+/* WeChat-like pacing for rehearsed replies.
+   One reply turn can contain several bubbles, but each bubble carries one
+   sentence / short clause. Nothing here talks to an API or to the skills. */
+(function (DR) {
+  'use strict';
+
+  const PACE = Object.freeze({
+    baseMs: 450,
+    perCharMs: 50,
+    minMs: 600,
+    maxMs: 2500,
+    jitter: 0.08
+  });
+
+  const OPEN_TO_CLOSE = { '“': '”', '‘': '’', '「': '」', '『': '』', '《': '》' };
+  const CLOSERS = new Set(['”', '’', '」', '』', '》', '）', ')', '】', ']', '"']);
+
+  function cleanSegment(value) {
+    return String(value)
+      .replace(/\u200b/g, '')
+      .replace(/[ \t\u3000]+/g, ' ')
+      .replace(/[ \t]+([，。！？；：、…]+)/g, '$1')
+      .replace(/([，。！？；：、…]+)[ \t]+/g, '$1')
+      .replace(/([“‘「『（《【])[ \t]+/g, '$1')
+      .replace(/[ \t]+([”’」』）》】])/g, '$1')
+      .trim();
+  }
+
+  // A quote is treated as part of one spoken turn: punctuation inside “…” does
+  // not cut the bubble until its matching closing quote is reached.
+  function splitLine(line) {
+    const out = [];
+    let buf = '';
+    const quotes = [];
+    let asciiDouble = false;
+
+    function endsWithSentenceMark(value) {
+      return /(?:[。！？!?…]+|\.{3,})[”’」』》"]*$/.test(value);
+    }
+    function flush() {
+      const cleaned = cleanSegment(buf);
+      if (cleaned) out.push(cleaned);
+      buf = '';
+    }
+
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (Object.prototype.hasOwnProperty.call(OPEN_TO_CLOSE, c)) {
+        quotes.push(OPEN_TO_CLOSE[c]);
+        buf += c;
+        continue;
+      }
+      if (c === '"') {
+        asciiDouble = !asciiDouble;
+        buf += c;
+        if (!asciiDouble && !quotes.length && endsWithSentenceMark(buf)) flush();
+        continue;
+      }
+      if (quotes.length && c === quotes[quotes.length - 1]) {
+        quotes.pop();
+        buf += c;
+        if (!quotes.length && !asciiDouble && endsWithSentenceMark(buf)) flush();
+        continue;
+      }
+
+      const outsideQuotes = !quotes.length && !asciiDouble;
+      if (outsideQuotes && (/[。！？!?…]/.test(c) || c === '.')) {
+        let j = i;
+        if (c === '.') {
+          while (line[j] === '.') j++;
+          // Decimal points, versions and URLs are not sentence ends unless a
+          // run of three dots becomes an ellipsis.
+          if (j - i < 3) {
+            const next = line[j] || '';
+            if (!(j === line.length || /[\s”’」』）》】"]/.test(next))) {
+              buf += line.slice(i, j);
+              i = j - 1;
+              continue;
+            }
+          }
+        }
+        while (j < line.length) {
+          if (/[。！？!?…]/.test(line[j])) {
+            j++;
+          } else if (line[j] === '.') {
+            let k = j;
+            while (line[k] === '.') k++;
+            if (k - j >= 3) j = k;
+            else break;
+          } else break;
+        }
+        while (j < line.length && CLOSERS.has(line[j])) j++;
+        buf += line.slice(i, j);
+        flush();
+        i = j - 1;
+        continue;
+      }
+      buf += c;
+    }
+    flush();
+    return out;
+  }
+
+  /** Split one model reply into chat-sized bubbles, without losing words. */
+  function splitReply(input) {
+    if (input == null) return [];
+    const source = String(input)
+      .replace(/\r\n?/g, '\n')
+      .replace(/[\u2028\u2029]/g, '\n')
+      .replace(/\u00a0/g, ' ');
+    const parts = [];
+    for (const rawLine of source.split('\n')) {
+      const line = rawLine.replace(/[ \t\u3000]+/g, ' ').trim();
+      if (!line) continue;
+      for (const part of splitLine(line)) parts.push(part);
+    }
+    return parts;
+  }
+
+  function countChars(value) {
+    return Array.from(String(value == null ? '' : value).replace(/\s+/g, '')).length;
+  }
+
+  /** Typing time for the next bubble, driven by its own character count. */
+  function delayForReply(value, random) {
+    const raw = PACE.baseMs + PACE.perCharMs * countChars(value);
+    let roll = typeof random === 'function' ? Number(random()) : Math.random();
+    if (!Number.isFinite(roll)) roll = 0.5;
+    roll = Math.max(0, Math.min(1, roll));
+    const jittered = raw * (1 - PACE.jitter + 2 * PACE.jitter * roll);
+    return Math.max(PACE.minMs, Math.min(PACE.maxMs, Math.round(jittered)));
+  }
+
+  DR.reply = { PACE, splitReply, delayForReply, countChars };
 })(globalThis.DR = globalThis.DR || {});
 
 
@@ -5997,7 +6139,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   function ensurePractice(relId) {
     if (!ui.practice || ui.practice.relId !== relId) {
       ui.practice = {
-        relId, phase: 'setup', scene: '', focus: '', messages: [], draft: '', busy: false,
+        relId, phase: 'setup', scene: '', focus: '', messages: [], reveal: null, draft: '', busy: false,
         error: '', review: null, startedAt: 0, savedSessionId: '', saveError: '', _run: 0
       };
     }
@@ -6059,8 +6201,29 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
         </aside>
       </section>`;
   }
-  function chatBubble(profile, who, content, extra = '') {
-    return `<div class="chat-row chat-row--${who}">${avatar(profile, 'avatar-sm')}<div class="chat-bubble"><span class="chat-meta">${who === 'user' ? '你' : `${e(profile.name)} · AI 模拟`}${extra}</span><p>${e(content)}</p></div></div>`;
+  function chatBubble(profile, who, content, metaClass = '', rowClass = '') {
+    return `<div class="chat-row chat-row--${who}${rowClass ? ` ${rowClass}` : ''}">${avatar(profile, 'avatar-sm')}<div class="chat-bubble"><span class="chat-meta${metaClass ? ` ${metaClass}` : ''}">${who === 'user' ? '你' : `${e(profile.name)} · AI 模拟`}</span><p>${e(content)}</p></div></div>`;
+  }
+  function replyParts(message) {
+    if (!message) return [];
+    if (message.role !== 'assistant') return [message.content || ''];
+    if (Array.isArray(message.parts) && message.parts.length) return message.parts.map(String).filter(Boolean);
+    return DR.reply.splitReply(message.content);
+  }
+  function chatTranscript(messages, self, target, reveal = null) {
+    return messages.map((m, index) => {
+      if (m.role !== 'assistant') return chatBubble(self, 'user', m.content);
+      const parts = replyParts(m);
+      const active = reveal && reveal.messageIndex === index;
+      const shown = active ? Math.max(0, Math.min(parts.length, reveal.shown)) : parts.length;
+      return parts.slice(0, shown).map((part, partIndex) => {
+        const fresh = active && partIndex === shown - 1 ? ' chat-row--fresh' : '';
+        return chatBubble(target, 'assistant', part, partIndex === 0 ? '' : 'chat-meta--repeat', fresh);
+      }).join('');
+    }).join('');
+  }
+  function chatBubbleCount(messages) {
+    return messages.reduce((count, m) => count + (m.role === 'assistant' ? Math.max(1, replyParts(m).length) : 1), 0);
   }
   function renderPracticeChat(rel, p) {
     const target = targetOf(rel), self = selfOf(rel);
@@ -6076,7 +6239,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
         <div class="chat-scene-strip"><span>此刻的场景</span><p>${e(p.scene || '一次想开口的对话')}</p>${p.focus ? `<em>本轮只练：${e(p.focus)}</em>` : ''}<em class="chat-forge-chip">${icon('feather', 12)} ${e(forgeLabel)}</em></div>
         <section class="chat-window" id="chat-window" aria-label="和 AI 角色的文字排练">
           <div class="chat-day"><span>今天 · 只剩你和这个片刻</span></div>
-          ${p.messages.length ? p.messages.map(m => chatBubble(m.role === 'user' ? self : target, m.role, m.content)).join('') : `<div class="chat-opening"><span class="chat-opening-mark">${icon('feather', 24)}</span><h2>从哪一句开始都可以。</h2><p>第一句不必漂亮。你可以先说说刚刚发生了什么，或者直接告诉 ${e(target.name)}：“我想认真聊聊一件小事。”</p><div class="chat-opening-hints"><span>说观察：“刚才……”</span><span>说感受：“我有点……”</span><span>提请求：“下次能不能……”</span></div></div>`}
+          ${p.messages.length ? chatTranscript(p.messages, self, target, p.reveal) : `<div class="chat-opening"><span class="chat-opening-mark">${icon('feather', 24)}</span><h2>从哪一句开始都可以。</h2><p>第一句不必漂亮。你可以先说说刚刚发生了什么，或者直接告诉 ${e(target.name)}：“我想认真聊聊一件小事。”</p><div class="chat-opening-hints"><span>说观察：“刚才……”</span><span>说感受：“我有点……”</span><span>提请求：“下次能不能……”</span></div></div>`}
           ${p.busy ? `<div class="chat-row chat-row--assistant"><div class="typing-bubble" aria-label="${e(target.name)}正在输入"><span></span><span></span><span></span></div></div>` : ''}
           ${p.error ? `<div class="inline-alert inline-alert--error chat-error">${icon('alert', 16)}<span>${e(p.error)}</span></div>` : ''}
         </section>
@@ -6118,7 +6281,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       </div>
       ${r.rewrite ? `<section class="review-rewrite"><div class="review-rewrite-mark">${icon('feather', 23)}</div><div><span class="section-kicker">ONE WAY TO SAY IT</span><h2>如果让这句话，再温柔而清楚一点</h2><p>“${e(r.rewrite)}”</p></div><button type="button" class="btn btn-light btn-sm" data-action="copy-text" data-text="${e(r.rewrite)}">${icon('share', 14)} 复制这句</button></section>` : ''}
       <section class="review-next"><div class="review-next-main"><span class="section-kicker">THE NEXT TINY STEP</span><h2>下一轮，只带着这一件小事回来</h2><p class="review-next-focus">${e(r.nextFocus || '先说完一句完整的感受。')}</p>${r.encouragement ? `<p class="review-encouragement">${icon('heart', 15)} ${e(r.encouragement)}</p>` : ''}</div><div class="review-next-actions"><button type="button" class="btn btn-primary btn-lg" data-action="practice-again" data-rel="${e(rel.id)}">${icon('refresh', 17)} 带着焦点再练一次 ${icon('arrowRight', 18)}</button><a class="btn btn-ghost" href="#/relation/${e(rel.id)}">回关系档案</a></div></section>
-      <details class="review-transcript"><summary>回看这一轮的对话 <span>${p.messages.length} 条消息 · ${e(target.name)}的回应均为 AI 模拟</span></summary><div class="review-transcript-body">${p.messages.map(m => chatBubble(m.role === 'user' ? self : target, m.role, m.content)).join('')}</div></details>
+      <details class="review-transcript"><summary>回看这一轮的对话 <span>${chatBubbleCount(p.messages)} 条消息 · ${e(target.name)}的回应均为 AI 模拟</span></summary><div class="review-transcript-body">${chatTranscript(p.messages, self, target)}</div></details>
       <p class="review-footnote">${icon('info', 13)} 这份复盘由 AI 根据本次文字对话生成，只评价这一轮可观察的言语行为，不是心理测验或个案诊断，也不能预测现实中的结果。${saved ? ' 结果已存入本机的练习记录。' : ''}</p>`;
   }
   function scrollChatToBottom() {
@@ -6137,7 +6300,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     if (!scene) { p.error = '先选一个场景，或者用自己的话写一句想排练什么。'; render(); const el = byId('practice-scene-input'); if (el) el.focus(); return; }
     if (!requireKey()) return;
     p.scene = scene.slice(0, 300); p.focus = focus.slice(0, 100); p.phase = 'chat';
-    p.messages = []; p.draft = ''; p.busy = false; p.error = ''; p.review = null; p.savedSessionId = ''; p.saveError = '';
+    p.messages = []; p.reveal = null; p.draft = ''; p.busy = false; p.error = ''; p.review = null; p.savedSessionId = ''; p.saveError = '';
     p.startedAt = Date.now(); p._run = (p._run || 0) + 1;
     render(); window.scrollTo(0, 0); scrollChatToBottom();
   }
@@ -6152,20 +6315,29 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     if (!requireKey()) return;
     const targetTone = safeTone(rel, 'target');
     const run = p._run;
-    p.draft = ''; p.error = ''; p.busy = true;
+    p.draft = ''; p.error = ''; p.busy = true; p.reveal = null;
     p.messages.push({ role: 'user', content: draft, at: Date.now() });
     if (isCurrentPractice(p.relId)) { render(); scrollChatToBottom(); }
     try {
       const reply = await DR.api.replyAsRole(store, rel, targetTone, p.scene, p.focus, p.messages.map(m => ({ role: m.role, content: m.content })));
       if (ui.practice !== p || p._run !== run || p.phase !== 'chat') return;
-      p.busy = false;
-      p.messages.push({ role: 'assistant', content: reply, at: Date.now() });
+      const parts = DR.reply.splitReply(reply);
+      if (!parts.length) throw new Error('AI 这次没有返回可显示的文字，请再试一次。');
+      p.messages.push({ role: 'assistant', content: reply, parts, at: Date.now() });
+      p.reveal = { messageIndex: p.messages.length - 1, shown: 0 };
       if (isCurrentPractice(p.relId)) { render(); scrollChatToBottom(); }
+      for (let i = 0; i < parts.length; i++) {
+        await new Promise(resolve => setTimeout(resolve, DR.reply.delayForReply(parts[i])));
+        if (ui.practice !== p || p._run !== run || p.phase !== 'chat') return;
+        p.reveal.shown = i + 1;
+        if (i === parts.length - 1) p.busy = false;
+        if (isCurrentPractice(p.relId)) { render(); scrollChatToBottom(); }
+      }
     } catch (err) {
       if (ui.practice !== p || p._run !== run || p.phase !== 'chat') return;
       const last = p.messages[p.messages.length - 1];
       if (last && last.role === 'user' && last.content === draft) p.messages.pop();
-      p.busy = false; p.draft = draft; p.error = err && err.message ? err.message : 'AI 暂时没有回应。你的这句话还在输入框里，稍后可以再发一次。';
+      p.reveal = null; p.busy = false; p.draft = draft; p.error = err && err.message ? err.message : 'AI 暂时没有回应。你的这句话还在输入框里，稍后可以再发一次。';
       if (isCurrentPractice(p.relId)) render();
       openError('这一句暂时没有等到回应', err, { hint: '你刚才写的这句话还在输入框里；检查网络或 API 设置后，可以重新发送。', settings: true });
     }
@@ -6176,7 +6348,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     if (!p.messages.some(m => m.role === 'user')) { toast('至少先说出一句话，再来看看复盘会更有用。', 'info'); return; }
     if (!requireKey()) return;
     const run = p._run;
-    p.phase = 'reviewing'; p.error = '';
+    p.phase = 'reviewing'; p.error = ''; p.reveal = null;
     if (isCurrentPractice(p.relId)) { render(); window.scrollTo(0, 0); }
     try {
       const raw = await DR.api.reviewConversation(store, rel, p.scene, p.messages.map(m => ({ role: m.role, content: m.content })), p.focus);
@@ -6184,13 +6356,13 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       const review = DR.analysis.normalizeReview(raw, p.messages);
       const sid = uid('ses');
       p.review = review; p.phase = 'review'; p.busy = false; p.savedSessionId = sid; p.saveError = '';
-      store.state.sessions.unshift({ id: sid, relationshipId: rel.id, createdAt: Date.now(), scene: p.scene, focus: p.focus, messages: p.messages.map(m => ({ role: m.role, content: m.content })), review });
+      store.state.sessions.unshift({ id: sid, relationshipId: rel.id, createdAt: Date.now(), scene: p.scene, focus: p.focus, messages: p.messages.map(m => ({ role: m.role, content: m.content, ...(Array.isArray(m.parts) ? { parts: m.parts.slice() } : {}) })), review });
       try { store.save(); }
       catch (saveErr) { p.saveError = '这一轮复盘已经生成，但没能保存到本机练习记录：' + (saveErr && saveErr.message ? saveErr.message : '浏览器存储空间可能不足。'); }
       if (isCurrentPractice(p.relId)) { render(); window.scrollTo(0, 0); }
     } catch (err) {
       if (ui.practice !== p || p._run !== run || p.phase !== 'reviewing') return;
-      p.phase = 'chat'; p.busy = false; p.error = err && err.message ? err.message : '复盘暂时没有生成成功，刚才的对话还在。';
+      p.phase = 'chat'; p.busy = false; p.reveal = null; p.error = err && err.message ? err.message : '复盘暂时没有生成成功，刚才的对话还在。';
       if (isCurrentPractice(p.relId)) render();
       openError('这一轮复盘暂时没能写出来', err, { hint: '刚才的对话还在，没有丢。检查网络或 API 设置后，可以再点一次“结束并复盘”。', settings: true });
     }
@@ -6200,14 +6372,14 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     if (!s) { toast('这条练习记录已经找不到了。', 'error'); return; }
     const rel = getRel(s.relationshipId);
     if (!rel) { toast('对应的角色关系已经不在成员区了。', 'error'); return; }
-    ui.practice = { relId: rel.id, phase: 'review', scene: s.scene || '', focus: s.focus || '', messages: Array.isArray(s.messages) ? s.messages.map(m => ({ ...m })) : [], draft: '', busy: false, error: '', review: s.review || null, startedAt: s.createdAt || 0, savedSessionId: s.id, saveError: '', _run: (Date.now() % 100000) + 1 };
+    ui.practice = { relId: rel.id, phase: 'review', scene: s.scene || '', focus: s.focus || '', messages: Array.isArray(s.messages) ? s.messages.map(m => ({ ...m })) : [], reveal: null, draft: '', busy: false, error: '', review: s.review || null, startedAt: s.createdAt || 0, savedSessionId: s.id, saveError: '', _run: (Date.now() % 100000) + 1 };
     navigate('#/practice/' + rel.id);
     window.scrollTo(0, 0);
   }
   function practiceAgain() {
     const p = ui.practice; if (!p) return;
     const last = p.review || {};
-    p.phase = 'setup'; p.focus = last.nextFocus || ''; p.messages = []; p.review = null; p.error = ''; p.busy = false; p.draft = ''; p.saveError = ''; p.savedSessionId = ''; p._run = (p._run || 0) + 1;
+    p.phase = 'setup'; p.focus = last.nextFocus || ''; p.messages = []; p.reveal = null; p.review = null; p.error = ''; p.busy = false; p.draft = ''; p.saveError = ''; p.savedSessionId = ''; p._run = (p._run || 0) + 1;
     render(); window.scrollTo(0, 0);
     const el = byId('practice-focus-input');
     if (el) setTimeout(() => el.focus({ preventScroll: true }), 80);
@@ -6215,7 +6387,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
 
   /* ───────────────────────────── actions, storage bridges ───────────────────────────── */
   function resetPracticeToSetup(p) {
-    p.phase = 'setup'; p.messages = []; p.review = null; p.error = ''; p.busy = false;
+    p.phase = 'setup'; p.messages = []; p.reveal = null; p.review = null; p.error = ''; p.busy = false;
     p.draft = ''; p.saveError = ''; p.savedSessionId = ''; p.startedAt = 0;
     p._run = (p._run || 0) + 1;
     closeModal(); render(); window.scrollTo(0, 0);
