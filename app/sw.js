@@ -1,7 +1,7 @@
 /* Offline shell for the hosted PWA edition.
    The app is a single self-contained page; no archive, conversation or API key is cached here.
    build.mjs replaces the placeholder below with a content-derived cache name on every build. */
-const CACHE_NAME = 'dialogue-rehearsal-pwa-435dd6a7ee604e80';
+const CACHE_NAME = 'dialogue-rehearsal-pwa-a9692a5856b5758f';
 const APP_CACHE_PREFIX = 'dialogue-rehearsal-pwa-';
 const PRECACHE = [
   './',

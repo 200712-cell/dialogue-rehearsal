@@ -1017,6 +1017,8 @@ summary { cursor: pointer; }
 .score-bar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--voice-color, var(--leaf)), var(--gold)); }
 .score-rows b { flex: 0 0 1.8em; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
 .radar-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-soft); color: var(--faint); font-size: .65rem; line-height: 1.7; }
+.radar-legacy-note { margin-top: 13px; padding: 16px 16px 15px; border: 1px dashed #d6c3a5; border-radius: 12px; background: rgba(247, 237, 218, .58); color: var(--ink-soft); font-size: .77rem; line-height: 1.85; }
+.radar-legacy-note strong { display: block; margin-bottom: 3px; color: var(--terracotta-deep); font-size: .86rem; }
 .evidence-strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 13px; }
 .evidence-label { margin-right: 2px; color: var(--muted); font-size: .66rem; }
 .evidence-strip q { padding: 2px 8px; border: 1px solid var(--line-soft); border-radius: 5px; background: rgba(255, 251, 243, .52); color: var(--ink-soft); font-size: .69rem; line-height: 1.7; quotes: "“" "”"; }
@@ -1300,6 +1302,58 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
 .practice-start-row { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line-soft); }
 .practice-start-row .btn-primary { width: 100%; min-height: 49px; font-size: .92rem; }
 .practice-start-row .btn-primary .icon { width: 17px; height: 17px; }
+.practice-step-back { margin-bottom: 12px; color: var(--muted); font-size: .75rem; font-weight: 500; }
+.practice-step-back:hover:not(:disabled) { color: var(--terracotta-deep); }
+.practice-compose-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 16px; margin-bottom: 12px; }
+.practice-compose-nav .link-button { min-height: 23px; font-size: .73rem; font-weight: 500; color: var(--muted); }
+.practice-compose-nav .link-button:hover { color: var(--terracotta-deep); }
+.theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 8px; }
+.theme-option {
+  --theme-c: #3f7864; --theme-bg: rgba(228, 241, 232, .74);
+  position: relative; display: flex; align-items: flex-start; gap: 10px; width: 100%;
+  padding: 14px 12px 13px; border: 1px solid var(--line-soft); border-left: 3px solid var(--theme-c);
+  border-radius: 4px 15px 15px 15px; background: linear-gradient(120deg, var(--theme-bg), rgba(255, 251, 243, .5));
+  color: var(--ink-soft); text-align: left; transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s;
+}
+.theme-option:nth-child(2) { --theme-c: #a65c41; --theme-bg: rgba(249, 231, 219, .76); }
+.theme-option:nth-child(3) { --theme-c: #67789a; --theme-bg: rgba(232, 235, 244, .74); }
+.theme-option:nth-child(4) { --theme-c: #3c7d83; --theme-bg: rgba(224, 240, 238, .76); }
+.theme-option:nth-child(5) { --theme-c: #8c6a9e; --theme-bg: rgba(241, 232, 245, .73); grid-column: 1 / -1; }
+.theme-option:hover { transform: translateY(-1px); border-color: var(--theme-c); box-shadow: 0 7px 18px rgba(41, 51, 39, .09); }
+.theme-option:focus-visible { outline: 2px solid var(--theme-c); outline-offset: 2px; }
+.theme-option.is-selected { border-color: var(--theme-c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-c) 23%, transparent); }
+.theme-option-num { flex: 0 0 auto; min-width: 19px; padding-top: 1px; color: var(--theme-c); font-family: Georgia, "Times New Roman", serif; font-size: 1.14rem; font-style: italic; line-height: 1.3; opacity: .85; }
+.theme-option-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0; gap: 1px; }
+.theme-option-copy small { color: var(--theme-c); font-size: .57rem; font-weight: 700; letter-spacing: .13em; line-height: 1.6; text-transform: uppercase; }
+.theme-option-copy strong { color: var(--ink); font-family: var(--serif); font-size: 1.08rem; font-weight: 650; line-height: 1.45; }
+.theme-option-copy p { color: var(--ink-soft); font-size: .78rem; line-height: 1.72; }
+.theme-option-copy em { margin-top: 4px; color: var(--muted); font-size: .67rem; font-style: normal; line-height: 1.68; }
+.theme-option-arrow { flex: 0 0 auto; margin-top: 4px; color: var(--theme-c); opacity: .65; }
+.theme-option-arrow .icon { width: 16px; height: 16px; }
+.practice-own-cue { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 16px; margin-top: 16px; padding-top: 13px; border-top: 1px dashed var(--line); color: var(--muted); font-size: .77rem; line-height: 1.7; }
+.practice-own-cue .link-button { min-height: 26px; font-size: .78rem; }
+.practice-own-cue .link-button .icon { width: 14px; height: 14px; }
+.practice-scene-card .inline-alert { align-items: center; margin-bottom: 12px; padding: 11px 13px; font-size: .78rem; }
+.practice-scene-card .inline-alert > span { flex: 1; }
+.practice-scene-card .inline-alert .link-button { flex: 0 0 auto; color: inherit; font-size: .73rem; text-decoration: underline; text-underline-offset: 3px; }
+.scene-generating { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 13px; padding: 19px 17px; border: 1px dashed var(--line-strong); border-radius: 14px; background: linear-gradient(115deg, rgba(247, 235, 214, .78), rgba(255, 251, 243, .5)); }
+.scene-generating .spinner { flex: 0 0 auto; width: 19px; height: 19px; margin-top: 3px; }
+.scene-generating strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: .88rem; font-weight: 650; }
+.scene-generating p { color: var(--muted); font-size: .77rem; line-height: 1.78; }
+.ai-scene-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 3px; }
+.ai-scene-option { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 14px 14px 14px 11px; border: 1px solid var(--line-soft); border-left: 3px solid var(--gold); border-radius: 4px 15px 15px 4px; background: rgba(255, 252, 244, .62); color: var(--ink-soft); text-align: left; transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s, background .2s; }
+.ai-scene-option:nth-child(2) { border-left-color: var(--terracotta); }
+.ai-scene-option:nth-child(3) { border-left-color: var(--leaf); }
+.ai-scene-option:hover { transform: translateX(3px); border-color: #d3b995; background: #fffaf0; box-shadow: 0 7px 19px rgba(74, 53, 24, .075); }
+.ai-scene-option:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ai-scene-index { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: .59rem; letter-spacing: .05em; line-height: 1.4; }
+.ai-scene-option:nth-child(2) .ai-scene-index { color: var(--terracotta-deep); }
+.ai-scene-option:nth-child(3) .ai-scene-index { color: var(--leaf); }
+.ai-scene-index .icon { width: 19px; height: 19px; }
+.ai-scene-text { color: var(--ink); font-family: var(--serif); font-size: .96rem; line-height: 1.78; }
+.ai-scene-use { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; color: var(--terracotta-deep); font-size: .7rem; font-weight: 650; line-height: 1.55; white-space: nowrap; }
+.ai-scene-use .icon { width: 14px; height: 14px; }
+.practice-compose-nav + .practice-step-label { margin-top: 0; }
 .practice-side { display: flex; flex-direction: column; gap: 13px; }
 .practice-side-card { padding: 22px 21px; border: 1px solid var(--line-soft); border-radius: 7px 19px 19px 19px; background: rgba(255, 251, 243, .62); }
 .practice-side-card--notice { background: linear-gradient(150deg, #1e473c, #11362d); color: #f1e0c4; border-color: #275247; }
@@ -1759,6 +1813,17 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   .practice-head-person h2 { font-size: 1.36rem; }
   .practice-form-card { padding: 17px 12px; }
   .scene-options { grid-template-columns: 1fr; }
+  .theme-grid { grid-template-columns: 1fr; }
+  .theme-option:nth-child(5) { grid-column: auto; }
+  .theme-option { padding: 13px 11px 12px; gap: 8px; }
+  .theme-option-copy em { margin-top: 2px; }
+  .practice-own-cue { align-items: flex-start; flex-direction: column; gap: 1px; }
+  .practice-compose-nav { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .ai-scene-option { grid-template-columns: 48px minmax(0, 1fr); gap: 7px 9px; padding: 12px 11px 11px 8px; }
+  .ai-scene-index { grid-row: 1 / span 2; }
+  .ai-scene-text { font-size: .92rem; line-height: 1.8; }
+  .ai-scene-use { grid-column: 2; justify-content: flex-start; }
+  .practice-scene-card .inline-alert { align-items: flex-start; flex-wrap: wrap; }
   .practice-side { grid-template-columns: 1fr; }
   .practice-side-card { padding: 18px 16px; }
   .chat-topbar { gap: 8px 10px; padding-bottom: 10px; }
@@ -2289,12 +2354,26 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     { key: 'agreeableness', label: '宜人性', hint: '体谅、合作与照顾他人感受的倾向' },
     { key: 'stability', label: '情绪稳定性', hint: '面对压力与分歧时保持平稳的倾向' }
   ];
+  /* ICQ（Inventory of Interpersonal Competence）五因子在本产品里的中文观察名。
+     它们是言语行为的探索性观察，不是正式的 ICQ 施测分数。 */
+  const expressionScale = {
+    id: 'ICQ', version: 'icq-v2', name: '人际交往能力问卷（ICQ）五域', shortName: 'ICQ 沟通能力',
+    source: 'Buhrmester, Furman, Wittenberg & Reis (1988)',
+    note: '依 ICQ 五因子作语言行为观察；不是正式 ICQ 施测，不报告官方常模。'
+  };
   const expressionDims = [
-    { key: 'clarity', label: '清晰度', hint: '把事实、感受和需求说清楚的能力' },
-    { key: 'listening', label: '倾听共情', hint: '接住对方感受、确认理解的倾向' },
-    { key: 'emotional', label: '情绪表达', hint: '能承认并说出自己情绪的程度' },
-    { key: 'boundaries', label: '边界感', hint: '表达底线、提出请求和说“不”的能力' },
-    { key: 'repair', label: '修复力', hint: '冲突后澄清、道歉与重新连接的能力' }
+    { key: 'initiation', label: '主动交往', en: 'Initiation', hint: '主动开启接触、发起互动、邀请对方，或在陌生与不熟的情境里迈出第一步。' },
+    { key: 'assertion', label: '适当拒绝', en: 'Negative assertion', hint: '在需要时说不、表达不同意见，或坚持自己的正当立场与请求。' },
+    { key: 'disclosure', label: '自我表露', en: 'Disclosure', hint: '让对方了解真实的自己：分享感受、经历、个人信息与在意的事。' },
+    { key: 'support', label: '情感支持', en: 'Emotional support', hint: '在对方需要时提供倾听、共情、安慰与实际帮助。' },
+    { key: 'conflict', label: '冲突管理', en: 'Conflict management', hint: '面对分歧时表达不满、协调立场、让步或寻找双赢，并尝试修复关系。' }
+  ];
+  const sceneThemes = [
+    { id: '主动联结', label: '主动联结', en: 'Reach out', desc: '想认识、想靠近、想重新联系，却不知道怎么开口。', hint: '例如：加入一个新圈子、主动约朋友、和疏远的人重新说话。' },
+    { id: '真实表露', label: '真实表露', en: 'Be seen', desc: '有感受、有在意、有自己的想法，想让对方真正听见。', hint: '例如：表达喜欢或不安、说出不同的观点、不再用“都行”藏起期待。' },
+    { id: '需要与边界', label: '需要与边界', en: 'Ask & set limits', desc: '提出请求、说不、守住时间精力的边界，而不把关系推远。', hint: '例如：请室友戴耳机、拒绝额外任务、要求归还物品。' },
+    { id: '情感支持', label: '情感支持', en: 'Hold space', desc: '对方难过或低落时，既想陪着他，又怕说错话或帮倒忙。', hint: '例如：朋友受挫、家人失落、伴侣压力很大时怎么回应。' },
+    { id: '冲突与修复', label: '冲突与修复', en: 'Repair', desc: '有误会、有不满、有分歧，想把事情说开又不想伤人。', hint: '例如：说起旧误会、为失约表达失望、争吵后主动修复。' }
   ];
   const confidenceLabels = { high: '证据较充分', medium: '证据一般', low: '样本较少', '高': '证据较充分', '中': '证据一般', '低': '样本较少' };
 
@@ -2344,7 +2423,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   }
 
   DR.taxonomy = {
-    categories, directions, subcategories, titles, tierLabels, psychologyDims, expressionDims, confidenceLabels,
+    categories, directions, subcategories, titles, tierLabels, psychologyDims, expressionDims, expressionScale, sceneThemes, confidenceLabels,
     getCategory, getTitleList, titleFor, tierIndex, sanitizeChoice, normalizeConfidence, catalogText, titleColor
   };
 })(globalThis.DR = globalThis.DR || {});
@@ -2974,10 +3053,10 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     return { psychology: p, expression: e, confidence, evidence, brief, detailed: detailed || null };
   }
   function detailed(daily, flow, actions) { return { daily, flow, actions }; }
-  function tone(summary, signature, style, directions) { return { summary, signature, style, directions }; }
+  function tone(summary, signature, style, directions) { return { schema: DR.taxonomy.expressionScale.version, summary, signature, style, directions }; }
 
   function selfDirections() {
-    const p = [68, 74, 58, 79, 61], e = [72, 76, 63, 58, 67];
+    const p = [68, 74, 58, 79, 61], e = [68, 52, 63, 78, 60];
     return {
       '综合': dir(p, e, 'medium', '会主动接话、用“我跟你说哦”开场，也常用自嘲缓和气氛。', '先讲清是哪件事、你需要什么，再补一句感受；别用“都行”把期待藏起来。'),
       '日常': dir(shifted(p, [-3, 0, 6, -3, 2]), shifted(e, [4, 3, 2, -5, 0]), 'medium', '聊到带饭、占座这些小事时最放松，常用“顺手”“刚好”带过自己的付出。', '把“顺便”换成具体请求：说出你愿意做什么，也说出你希望对方做到什么。'),
@@ -2989,7 +3068,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   }
 
   function targetDirections() {
-    const p = [57, 66, 49, 72, 54], e = [66, 61, 70, 52, 58];
+    const p = [57, 66, 49, 72, 54], e = [56, 44, 48, 72, 55];
     return {
       '综合': dir(p, e, 'medium', '句子短、爱用反问和玩笑；被认真追问时会停一下再回答。', '先把真实想法说成完整的一句话，再补玩笑；别总让对方猜“行吧”背后的意思。'),
       '日常': dir(shifted(p, [2, 1, 5, -5, 2]), shifted(e, [3, 3, 1, -3, 0]), 'high', '记得你不吃香菜，却总说“随便”；借东西很自然，不说谢谢会用带饭补偿。', '把“随便”换成具体偏好，把不说出口的补偿改成一句直接的道谢。'),
@@ -3057,8 +3136,8 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
         wordcloud: memory.words
       },
       people: {
-        self: tone(selfSummary, selfSig, '措辞比平时更斟酌，会先观察对方的反应。', simpleDirections(selfP || [66, 70, 54, 78, 60], selfE || [70, 75, 61, 54, 63], ev.self, brief.self, 'medium')),
-        target: tone(targetSummary, targetSig, '语速偏缓，习惯先询问再给回应。', simpleDirections(targetP || [61, 72, 47, 78, 58], targetE || [69, 74, 59, 56, 63], ev.target, brief.target, 'low'))
+        self: tone(selfSummary, selfSig, '措辞比平时更斟酌，会先观察对方的反应。', simpleDirections(selfP || [66, 70, 54, 78, 60], selfE || [62, 49, 57, 76, 58], ev.self, brief.self, 'medium')),
+        target: tone(targetSummary, targetSig, '语速偏缓，习惯先询问再给回应。', simpleDirections(targetP || [61, 72, 47, 78, 58], targetE || [55, 43, 48, 73, 55], ev.target, brief.target, 'low'))
       },
       practice: { scenes }
     };
@@ -3087,7 +3166,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
         { target: '常用“别急”“你先说说是哪一步卡住”；反馈别人时先肯定，再给一两条具体建议。', self: '句子变短、礼貌词变多，常说“我可能基础不太好”后才进入问题。' },
         { target: '对方犹豫时先问清困难，少替对方做决定，一次只给一个可执行建议。', self: '把请教缩成具体、可回答的小问题；先说自己已经尝试了什么。' },
         ['期末周你想换掉海报的主视觉，但学姐已经帮过你两次。你怕显得否定她的帮助，想把自己的想法说清楚。', '学姐的回复突然只剩几个字，你有点不安，想确认她是不是太忙，又怕自己太敏感。', '你想拒绝一次例会后的额外任务，希望说明自己不是不愿意承担，只是这周真的排不开。'],
-        [64, 72, 52, 79, 60], [68, 78, 58, 49, 64], [63, 74, 50, 76, 59], [72, 73, 57, 55, 62]
+        [64, 72, 52, 79, 60], [66, 51, 61, 77, 59], [63, 74, 50, 76, 59], [60, 48, 51, 75, 58]
       ), targetId: 'demo-zhixia' },
       { raw: secondary('zhouyu', '周屿', {
           category: '恋爱', subcategory: 'crush', intimacy: 37, confidence: '低', tagline: '消息删了又改，晚安却从不缺席',
@@ -3102,7 +3181,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
         { target: '常用简短回应、分享歌或图来继续互动；被直接问感受时停顿，随后用玩笑带过。', self: '语气更轻、更常加表情，常用“刚好”来降低主动的痕迹。' },
         { target: '表达在意时少一点试探，说清是哪一个具体瞬间让你想靠近，再留一点空间。', self: '别让猜测代替提问；先从一句真实的“今天和你聊天很开心”开始。' },
         ['你等了一晚的回复只得到一个“嗯”，第二天见面时想把失落说出来，又怕自己显得太敏感。', '周屿临时说有事，取消了你们约好的散步。你有点失望，但不想用指责的语气开口。', '你们聊到“最近有没有在意的人”，你很想把话往前推一步，却不知道该说到什么程度。'],
-        [72, 60, 55, 74, 56], [71, 68, 70, 52, 61], [61, 55, 58, 76, 57], [68, 60, 71, 48, 59]
+        [72, 60, 55, 74, 56], [65, 47, 62, 75, 58], [61, 55, 58, 76, 57], [54, 43, 45, 71, 55]
       ), targetId: 'demo-zhouyu' }
     ];
     const relationships = raws.map(({ raw, targetId }, i) => {
@@ -3683,6 +3762,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   function analysisMessages(transcript, stats) {
     const ps = DR.taxonomy.psychologyDims.map(d => `${d.label}（${d.key}）`).join('、');
     const es = DR.taxonomy.expressionDims.map(d => `${d.label}（${d.key}）`).join('、');
+    const icqGuide = DR.taxonomy.expressionDims.map(d => `${d.label}（${d.key}：${d.hint}）`).join('；');
     const numbered = stats ? DR.forge.prepareTranscript(transcript) : null;
     const forgeShape = {
       boundary: '这一层的边界说明：它是语气风格的辅助观察，不是本人真实想法、心理诊断或保证有效的话术。',
@@ -3742,7 +3822,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       '2) 大方向及子类：' + DR.taxonomy.catalogText(),
       '3) people.self 是甲（我），people.target 是乙（对方）。两人的 directions 都必须完整包含 综合、日常、家庭、恋爱、工作、学校 六个键。',
       '4) 每个方向的 psychology 是长度 5 的整数数组（0–100），顺序固定：' + ps + '。这些只是文字表现出的倾向，不是心理测验；没有绝对好坏。',
-      '5) 每个方向的 expression 是长度 5 的整数数组（0–100），顺序固定：' + es + '。分数表达在这段记录中的可见表现，不是对人的定论。',
+      '5) 每个方向的 expression 是长度 5 的整数数组（0–100），顺序固定为 ' + DR.taxonomy.expressionScale.name + '（' + DR.taxonomy.expressionScale.source + '）：' + es + '。五域的观察口径：' + icqGuide + '。请只依据这段文字中可观察的行为给分：分数越高，只表示在该语境下这种表达更可用、更充分；不是能力定论、不是正式 ICQ 量表施测，也没有官方常模。证据不足时保守给分并降低 confidence。',
       '6) 六个方向要真正不同：综合是总体横切；日常偏生活相处，家庭偏亲情角色期待，恋爱偏心动与承诺，工作偏目标协作，学校偏同学师友关系。对缺少直接证据的方向要保守、降低 confidence，但仍结合此人整体沟通习惯给出有区别的参考值，不可凭空编造事件。',
       '7) memory.anchors 给 3–5 个，rituals / insideJokes / softSpots 各 2–4 条；只写记录里有依据或明显可支持的内容，不添加戏剧化细节。wordcloud 给 22–28 个词语，每个 weight 1–100，权重表示它在共同记忆中的突出程度。不要收录姓名、联系方式或纯停用词。',
       '8) practice.scenes 给 3 个适合在此关系中练习的具体小场景，说明发生了什么、此刻想开口说什么。不要建议操控、羞辱或伤害他人。',
@@ -3817,7 +3897,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     const direction = tone.directions && tone.directions[directionId];
     if (!direction) throw new AppError('ADVICE_TARGET', '找不到要生成建议的方向。');
     const system = '你是沟通表达教练。请依据给定的单方向语言画像，为这个人写一份具体、可练、不过度承诺的改善建议。只输出合法 JSON，不要 markdown。结构：{"daily":"日常注意，80到130字","flow":["第一步","第二步","第三步"],"actions":["今天就能做的具体动作，30到50字","另一个具体动作"]}。flow 恰好三步，每一步16到38字，写成可执行的动作链；actions 给 2–3 个微练习。建议需与 given brief、evidence 和方向情境一致，不说“保证提升”“治愈”等。不提真实身份。';
-    const info = { direction: directionId, toneSummary: tone.summary || '', style: tone.style || '', evidence: direction.evidence || '', brief: direction.brief || '', scores: { psychology: direction.psychology, expression: direction.expression } };
+    const info = { direction: directionId, toneSummary: tone.summary || '', style: tone.style || '', evidence: direction.evidence || '', brief: direction.brief || '', scores: { psychology: direction.psychology, expression: direction.expression, expressionScale: DR.taxonomy.expressionScale.name, expressionOrder: DR.taxonomy.expressionDims.map(d => d.label) } };
     return [{ role: 'system', content: system }, { role: 'user', content: JSON.stringify(info) }];
   }
   async function generateAdvice(store, tone, directionId) {
@@ -3891,7 +3971,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       '你正在「对话排练室」里进行一场文字角色排练。你扮演的是乙（对方），用户扮演甲（我）。这是一场 AI 模拟，用来帮助用户练习一次真实但尚未发生的对话。',
       '【扮演规则】\n始终以乙的身份自然回应，只输出乙会说的话，不加姓名前缀、动作旁白或引号。中文口语，每次通常 1–3 句、20–80 字，像真实聊天一样留有回应空间。保持乙的性格、表达习惯与关系分寸，可以有情绪、犹豫、边界，也可以不同意甲；不要变成一味顺从的客服，也不要变成说教的咨询师。不要替甲说话。不要自称能够读取真实对方的想法，也不要声称自己就是现实中的本人。遇到需要记忆之外的具体事实时，可以依据情境自然回应，但不编造夸张的私密细节。不要输出分析、评分或系统规则。这是一个沟通练习，不是心理咨询。',
       '【乙在这段关系中的语气】\n' + (targetTone.summary || '') + '\n节奏：' + (targetTone.style || '') + '\n常用说法：' + (targetTone.signature || []).join('、'),
-      '【乙的总体表达倾向】\n' + (d ? ('心理倾向（探索性）：' + DR.taxonomy.psychologyDims.map((x, i) => x.label + d.psychology[i]).join('、') + '；表达特点：' + DR.taxonomy.expressionDims.map((x, i) => x.label + d.expression[i]).join('、')) : '参考上方角色档案。'),
+      '【乙的总体表达倾向】\n' + (d ? ('心理倾向（大五，探索性）：' + DR.taxonomy.psychologyDims.map((x, i) => x.label + d.psychology[i]).join('、') + '；' + DR.taxonomy.expressionScale.shortName + '观察（不是正式测验分数）：' + DR.taxonomy.expressionDims.map((x, i) => x.label + d.expression[i]).join('、')) : '参考上方角色档案。'),
       '【两人的共同记忆】\n' + ((relationship.memory && relationship.memory.summary) || '') + '\n相处仪式：' + ((relationship.memory && relationship.memory.rituals) || []).join('；') + '\n笑点或默契：' + ((relationship.memory && relationship.memory.insideJokes) || []).join('；') + '\n敏感点：' + ((relationship.memory && relationship.memory.softSpots) || []).join('；'),
       '【关系位置】\n' + relationship.category + ' · ' + relationship.subcategory + '，' + relationship.title + '（亲密度 ' + relationship.intimacy + '/100）。' + (relationship.summary || ''),
       '【本次排练场景】\n' + scene + (focus ? '\n【这一轮只练一件事】' + focus : ''),
@@ -3907,11 +3987,13 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
 
   function reviewMessages(relationship, scene, messages, focus) {
     const visible = messages.map((m, i) => ({ i, from: m.role === 'user' ? '甲（用户）' : '乙（AI角色）', text: m.content }));
+    const dims = DR.taxonomy.expressionDims.map((d, i) => ({ key: d.key, label: d.label, score: 0, comment: i === 0 ? '25到45字的观察' : '', evidence: '' }));
+    const icqGuide = DR.taxonomy.expressionDims.map(d => `${d.label}（${d.key}）：${d.hint}`).join('；');
     const system = [
       '你是沟通排练复盘教练。根据乙（AI角色）和甲（用户）的练习对话，复盘甲在这次困难沟通里的具体表达。只评价可观察的言语行为，不臆测动机，不贴人格标签，不做心理诊断，不按性别刻板印象评价。如果甲几乎没有说出内容，要诚实指出证据不足并给具体起步方式。',
       '只输出一个合法 JSON，不要 markdown。结构严格如下：',
-      JSON.stringify({ overall: 0, headline: '十二字以内的本轮关键词', summary: '70到120字的整体复盘，具体且公平', dimensions: [{ key: 'clarity', label: '把事说清楚', score: 0, comment: '25到45字的观察', evidence: '引用或忠实概括' }, { key: 'listening', label: '听见对方', score: 0, comment: '', evidence: '' }, { key: 'emotion', label: '说出感受', score: 0, comment: '', evidence: '' }, { key: 'boundary', label: '守住边界', score: 0, comment: '', evidence: '' }, { key: 'nextstep', label: '留下下一步', score: 0, comment: '', evidence: '' }], strengths: [{ quote: '必须逐字摘自用户消息的原文短句', why: '为什么有效，25到45字' }], blindspots: [{ quote: '逐字摘自用户消息的原文短句；没有可引用的就留空', why: '可以怎么调整，25到50字', suggest: '把这一句换一种说法，直接可用的例句' }], rewrite: '带一句温度又不失清楚的改写示范，40到80字', nextFocus: '下一轮只练一件最值得练的小事，18字内', encouragement: '一句具体、有分寸的鼓励，25到45字' }, null, 2),
-      '评分要求：overall 及每个 score 都是 0–100 的整数，仅代表本轮表达质量的参考，不是心理测量。五个维度必须是 clarity、listening、emotion、boundary、nextstep。strengths 与 blindspots 各给 1–2 条；quote 必须原样来自用户消息（不要节选跨句拼凑，不要改写），确实没有时 quote 留空。evidence 引用或概括用户的话，不能捏造用户说过的内容。没有证据的维度可给偏低的中性分并在 comment 说明。所有分数、评语和示范建议要彼此一致。',
+      JSON.stringify({ overall: 0, headline: '十二字以内的本轮关键词', summary: '70到120字的整体复盘，具体且公平', dimensions: dims, strengths: [{ quote: '必须逐字摘自用户消息的原文短句', why: '为什么有效，25到45字' }], blindspots: [{ quote: '逐字摘自用户消息的原文短句；没有可引用的就留空', why: '可以怎么调整，25到50字', suggest: '把这一句换一种说法，直接可用的例句' }], rewrite: '带一句温度又不失清楚的改写示范，40到80字', nextFocus: '下一轮只练一件最值得练的小事，18字内', encouragement: '一句具体、有分寸的鼓励，25到45字' }, null, 2),
+      '评分要求：overall 及每个 score 都是 0–100 的整数，仅代表这一轮言语行为的参考，不是心理测量。五个维度必须按 ' + DR.taxonomy.expressionScale.name + ' 的五因子，键名与中文名固定依次为：' + DR.taxonomy.expressionDims.map(d => `${d.key}=${d.label}`).join('、') + '。五域观察口径：' + icqGuide + '。请为每一维写本轮可观察到的 comment（25–45字）与 evidence（引用或忠实概括用户的话）。这是基于文字的 ICQ 风格行为观察，不是正式 ICQ 测验分数、不做诊断、不用常模比较。strengths 与 blindspots 各给 1–2 条；quote 必须原样来自用户消息（不要节选跨句拼凑，不要改写），确实没有时 quote 留空。evidence 引用或概括用户的话，不能捏造用户说过的内容。没有证据的维度可给偏低的中性分并在 comment 说明。所有分数、评语和示范建议要彼此一致。',
       '如果用户在压力下说得不够好，也要给出下一步能做什么，而不是道德指责。不要用“你总是/你从来”一类定性。'
     ].join('\n\n');
     const user = '【关系背景】' + relationship.category + '·' + relationship.subcategory + '，' + relationship.title + '。' + (relationship.summary || '') + '\n【练习场景】' + scene + (focus ? '\n【本轮刻意练习焦点】' + focus : '') + '\n【完整练习对话（乙为AI模拟）】\n' + JSON.stringify(visible);
@@ -3926,7 +4008,35 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     return content.replace(/\s+/g, '').slice(0, 30);
   }
 
-  DR.api = { request, normalizeEndpoint, extractJson, analysisMessages, analyzeChat, fusionMessages, fuseRelationship, generateAdvice, roleForgeBrief, roleMessages, replyAsRole, reviewMessages, reviewConversation, testConnection };
+  function sceneMessages(relationship, themeId) {
+    const theme = DR.taxonomy.sceneThemes.find(t => t.id === themeId);
+    if (!theme) throw new AppError('SCENE_THEME', '找不到这个练习主题。');
+    const targetTone = relationship.tones && relationship.tones.target;
+    const d = targetTone && targetTone.directions && targetTone.directions['综合'];
+    const system = [
+      '你是「对话排练室」的练习情境设计助手。请根据给定关系档案和用户选定的主题，写出恰好 3 个具体、可练习的中文对话情景。',
+      '每个情景 45–90 字，直接使用“你”和对方称谓（不写甲/乙），说清：发生了什么、你此刻想开口做什么或担心什么。三个情景分别落在该主题下不同的小处境，避免重复开场、避免泛泛的沟通道理。',
+      '只写日常生活里安全、合规、适合低风险文字练习的普通情境；不写操控、羞辱、威胁、自伤、违法或性暴露内容，不增添真实身份信息。不要预测对方会怎样回应，也不要保证某种说法有效。',
+      '只输出一个合法 JSON 对象，不要 markdown：{"theme":"主题","scenes":["情景一","情景二","情景三"]}'
+    ].join('\n\n');
+    const info = {
+      theme: { 名称: theme.label, 说明: theme.desc },
+      relationship: { 人物关系: relationship.title, 方向: relationship.category + '·' + relationship.subcategory, 亲近感: relationship.intimacy, 关系简介: relationship.summary || '', 记忆线索: (relationship.memory && relationship.memory.summary) || '', 敏感点: (relationship.memory && relationship.memory.softSpots) || [] },
+      target: { 对方可以怎样称呼: targetTone && targetTone.summary ? targetTone.summary : '', 说话风格: targetTone && targetTone.style ? targetTone.style : '', 常用说法: targetTone && targetTone.signature ? targetTone.signature : [], 心理倾向: d ? DR.taxonomy.psychologyDims.map((x, i) => x.label + d.psychology[i]).join('、') : '', ICQ观察: d ? DR.taxonomy.expressionDims.map((x, i) => x.label + d.expression[i]).join('、') : '' }
+    };
+    return [{ role: 'system', content: system }, { role: 'user', content: JSON.stringify(info) }];
+  }
+  async function generatePracticeScenes(store, relationship, themeId) {
+    if (!relationship || !relationship.tones) throw new AppError('SCENE_TARGET', '请先选择一个已有的关系档案。');
+    const content = await request(store, { messages: sceneMessages(relationship, themeId), json: true, maxTokens: 950, temperature: 0.82 });
+    const raw = extractJson(content);
+    const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.scenes) ? raw.scenes : (raw && raw.scenes ? [raw.scenes] : []));
+    const scenes = (DR.analysis && DR.analysis.textList ? DR.analysis.textList(list, 3, 190) : []);
+    if (scenes.length < 3) throw new AppError('API_SCENES', 'AI 这次没有给出三个完整情景，请再试一次。');
+    return scenes;
+  }
+
+  DR.api = { request, normalizeEndpoint, extractJson, analysisMessages, analyzeChat, fusionMessages, fuseRelationship, generateAdvice, roleForgeBrief, roleMessages, replyAsRole, reviewMessages, reviewConversation, testConnection, sceneMessages, generatePracticeScenes };
 })(globalThis.DR = globalThis.DR || {});
 
 
@@ -3980,13 +4090,8 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       actions: textList(src.actions || src.practices || src.action || [], 5, 180)
     };
   }
-  const dimensions = [
-    { key: 'clarity', label: '把事说清楚' },
-    { key: 'listening', label: '听见对方' },
-    { key: 'emotion', label: '说出感受' },
-    { key: 'boundary', label: '守住边界' },
-    { key: 'nextstep', label: '留下下一步' }
-  ];
+  /* 复盘五维从 ICQ 的五个因子派生，和表达雷达同名、同序。 */
+  const dimensions = taxonomy.expressionDims.map(d => ({ key: d.key, label: d.label, en: d.en, hint: d.hint }));
 
   function normalizeTone(raw) {
     const src = raw && typeof raw === 'object' ? raw : {};
@@ -4009,6 +4114,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       };
     }
     return {
+      schema: taxonomy.expressionScale.version,
       summary: clean(src.summary || src.overview || src.description || '', 320),
       signature: textList(src.signature || src.catchphrases || src.phrases || [], 4, 40),
       style: clean(src.style || src.rhythm || '', 100),
@@ -4123,6 +4229,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       return { quote, quoteValid: !!quote, why: clean(s?.why || s?.comment || '', 180), suggest: clean(s?.suggest || s?.try || s?.rewrite || '', 240) };
     }).filter(s => s.why || s.suggest);
     return {
+      schema: taxonomy.expressionScale.version,
       overall: score(src.overall, avg), headline: clean(src.headline || src.title || '这一轮的你', 30),
       summary: clean(src.summary || '', 400), dimensions: dims,
       strengths, blindspots,
@@ -4609,7 +4716,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
 (function (DR) {
   'use strict';
   const { esc, icon, clamp, uid, formatDate, timeAgo } = DR.util;
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '2.0.0';
   let store = null;
   const ui = {
     importWizard: null, detail: null, practice: null, starmap: null, starmapAuto: null,
@@ -4872,7 +4979,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
           <article class="step-card step-card--dark">
             <div class="step-top"><span class="step-num">02</span><span class="step-icon">${icon('users', 22)}</span></div>
             <h3>听见彼此的语气</h3>
-            <p>为这段关系做两份独立的语气包：我在这段关系里怎么说，TA 又怎么说。六个生活方向，各有一份心理倾向与表达特点的探索性雷达。</p>
+            <p>为这段关系做两份独立的语气包：我在这段关系里怎么说，TA 又怎么说。六个生活方向，各有一份大五心理倾向与 ICQ 五域沟通能力的探索性雷达。</p>
             <div class="step-foot">不是评分，是观察的起点</div>
           </article>
           <article class="step-card step-card--paper">
@@ -5188,6 +5295,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     const fill = who === 'self' ? '#e89779' : cat.soft;
     const psych = DR.taxonomy.psychologyDims.map((x, i) => ({ label: x.label, value: d.psychology[i] }));
     const expr = DR.taxonomy.expressionDims.map((x, i) => ({ label: x.label, value: d.expression[i] }));
+    const icqReady = tone.schema === DR.taxonomy.expressionScale.version;
     const confidence = DR.taxonomy.confidenceLabels[d.confidence] || '证据一般';
     const low = d.confidence === 'low';
     const selfLabel = who === 'self' ? '我在这段关系里的语气' : `${target.name} 在这段关系里的语气`;
@@ -5221,10 +5329,11 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
             <p class="radar-note">这里呈现的是文字里露出的性格倾向，不是心理测验，也没有好坏之分。</p>
           </section>
           <section class="radar-card">
-            <div class="radar-card-head"><div><span class="section-kicker">HOW YOU EXPRESS</span><h3>表达特点雷达</h3></div><span class="radar-badge radar-badge--ink">可以练习的能力</span></div>
-            ${DR.visual.radarSVG(expr, { color, fill, title: person.name + '表达特点' })}
+            <div class="radar-card-head"><div><span class="section-kicker">ICQ · INTERPERSONAL COMPETENCE</span><h3>ICQ 沟通能力雷达</h3></div><span class="radar-badge radar-badge--ink">五域行为观察</span></div>
+            ${icqReady ? `${DR.visual.radarSVG(expr, { color, fill, title: person.name + ' ICQ 沟通能力' })}
             ${scoreRows(DR.taxonomy.expressionDims, d.expression)}
-            <p class="radar-note">分数只描述“在这段记录中可见的表达习惯”，不代表你的上限。</p>
+            <p class="radar-note">依据 ${DR.taxonomy.expressionScale.source} 的 ICQ 五因子，只观察这段文字中的具体言语行为；不是正式 ICQ 测验分数，也没有常模比较，不代表能力上限。</p>`
+            : `<div class="radar-legacy-note"><strong>这是一份旧版表达观察</strong><p>旧档案没有 ICQ 五域记录；为避免把旧分数误称作 ICQ，这里暂不显示雷达。重新导入同一人的新聊天后，会按 ICQ 五域重写；大五心理倾向保留不变。</p></div>`}
           </section>
         </div>
         <div class="evidence-strip"><span class="evidence-label">${icon('book', 15)} 为什么这样读</span><p>${e(d.evidence || '这一方向的直接证据还不多，所以这份画像会偏保守。')}</p></div>
@@ -5798,7 +5907,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       <section class="analysis-loading"><div class="analysis-orbit"><span></span><span></span><span></span><i>${icon('feather', 28)}</i></div><h2>正在慢慢融合两段时间</h2><p>它会保留仍然成立的旧记忆，接住这一轮的新变化，再重新校准你们的语气。融合完成前，旧档案一直保持原样。</p><div class="analysis-loading-tags"><span>历轮记忆</span><span>累计语气</span><span>新变化</span><span>旧档保留</span></div></section>`;
     if (w.busy) return `
       ${importHead(3, '正在读懂这段对话…', '让文字慢一点落地。我们正在整理你们的共同记忆、双方的语气，以及各有侧重的六个方向。')}
-      <section class="analysis-loading"><div class="analysis-orbit"><span></span><span></span><span></span><i>${icon('feather', 28)}</i></div><h2>DeepSeek 正在读你们说话的样子</h2><p>第一次生成通常会花一点时间。它要去读共同回忆、语气轮廓、心理倾向和表达特点，再把它们整理成两份可以独立查看的语气包。</p><div class="analysis-loading-tags"><span>共同记忆</span><span>双方语气</span><span>六种方向</span><span>双雷达</span></div></section>`;
+      <section class="analysis-loading"><div class="analysis-orbit"><span></span><span></span><span></span><i>${icon('feather', 28)}</i></div><h2>DeepSeek 正在读你们说话的样子</h2><p>第一次生成通常会花一点时间。它要去读共同回忆、语气轮廓、大五心理倾向与 ICQ 五域沟通能力，再把它们整理成两份可以独立查看的语气包。</p><div class="analysis-loading-tags"><span>共同记忆</span><span>双方语气</span><span>六种方向</span><span>ICQ 五域</span></div></section>`;
     if (!w.result) { w.step = 2; return renderImport(); }
     const r = w.result.relationship;
     const title = DR.taxonomy.titleFor(r.category, r.subcategory, r.intimacy);
@@ -6042,7 +6151,8 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     if (!ui.practice || ui.practice.relId !== relId) {
       ui.practice = {
         relId, phase: 'setup', scene: '', focus: '', messages: [], reveal: null, draft: '', busy: false,
-        error: '', review: null, startedAt: 0, savedSessionId: '', saveError: '', _run: 0
+        error: '', review: null, startedAt: 0, savedSessionId: '', saveError: '', _run: 0,
+        setupStep: 'theme', theme: '', themeScenes: [], sceneCache: {}, sceneLoading: false, sceneError: '', _sceneRun: 0
       };
     }
     return ui.practice;
@@ -6070,11 +6180,84 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     if (p.phase === 'review' && p.review) return renderPracticeReview(rel, p);
     return renderPracticeSetup(rel, p);
   }
+  function practiceTheme(themeId) {
+    return DR.taxonomy.sceneThemes.find(t => t.id === themeId) || null;
+  }
+  async function choosePracticeTheme(themeId) {
+    const p = ui.practice; if (!p || p.phase !== 'setup' || p.sceneLoading) return;
+    const theme = practiceTheme(themeId); if (!theme) return;
+    p.error = ''; p.sceneError = '';
+    const cached = p.sceneCache && Array.isArray(p.sceneCache[theme.id]) ? p.sceneCache[theme.id] : null;
+    p.theme = theme.id; p.setupStep = 'scene';
+    if (cached && cached.length === 3) {
+      p.themeScenes = cached.slice(); p.sceneLoading = false;
+      render(); window.scrollTo(0, 0); return;
+    }
+    p.themeScenes = []; p.sceneLoading = true; p._sceneRun = (p._sceneRun || 0) + 1;
+    const run = p._sceneRun;
+    if (!store.getApiKey()) {
+      p.sceneLoading = false;
+      p.sceneError = '先到「设置」配置 DeepSeek API Key，才能让 AI 生成情景。你也可以点下面的「自己写情境」。';
+      render(); return;
+    }
+    render(); window.scrollTo(0, 0);
+    try {
+      const scenes = await DR.api.generatePracticeScenes(store, getRel(p.relId), theme.id);
+      if (ui.practice !== p || p._sceneRun !== run || p.phase !== 'setup' || p.setupStep !== 'scene' || p.theme !== theme.id) return;
+      p.sceneLoading = false; p.themeScenes = scenes.slice();
+      p.sceneCache = p.sceneCache || {}; p.sceneCache[theme.id] = scenes.slice();
+      if (isCurrentPractice(p.relId)) render();
+    } catch (err) {
+      if (ui.practice !== p || p._sceneRun !== run || p.phase !== 'setup' || p.setupStep !== 'scene' || p.theme !== theme.id) return;
+      p.sceneLoading = false;
+      p.sceneError = err && err.message ? err.message : 'AI 暂时没把情景写好。可以再试一次，或自己写这一幕。';
+      if (isCurrentPractice(p.relId)) render();
+    }
+  }
+  function practiceThemeHtml(rel, p) {
+    const themes = DR.taxonomy.sceneThemes;
+    return `<article class="practice-form-card practice-theme-card">
+      <div class="practice-step-label"><span>01</span><div><strong>这次，想练哪一种时刻？</strong><small>先选一个主题，AI 会结合你们的语气与共同记忆，写出三个具体情景。</small></div></div>
+      <div class="theme-grid">${themes.map((t, i) => `<button type="button" class="theme-option ${p.theme === t.id ? 'is-selected' : ''}" data-action="pick-theme" data-theme="${e(t.id)}">
+        <span class="theme-option-num">0${i + 1}</span>
+        <span class="theme-option-copy"><small>${e(t.en)}</small><strong>${e(t.label)}</strong><p>${e(t.desc)}</p><em>${e(t.hint)}</em></span>
+        <span class="theme-option-arrow">${icon('arrowRight', 17)}</span>
+      </button>`).join('')}</div>
+      <div class="practice-own-cue"><span>已经知道自己想说什么？</span><button type="button" class="link-button" data-action="write-own-scene">${icon('feather', 15)} 自己写情境 ${icon('arrowRight', 14)}</button></div>
+    </article>`;
+  }
+  function practiceSceneHtml(rel, p) {
+    const theme = practiceTheme(p.theme) || DR.taxonomy.sceneThemes[0];
+    const icons = ['message', 'feather', 'sparkles'];
+    return `<article class="practice-form-card practice-scene-card">
+      <button type="button" class="link-button practice-step-back" data-action="practice-themes" ${p.sceneLoading ? 'disabled' : ''}>${icon('arrowLeft', 14)} 换一个主题</button>
+      <div class="practice-step-label"><span>02</span><div><strong>「${e(theme.label)}」里，有三个具体的时刻</strong><small>${e(theme.desc)} 选一个最像你想排练的；都不是？也可以自己写。</small></div></div>
+      ${p.sceneLoading ? `<div class="scene-generating" role="status"><span class="spinner"></span><div><strong>AI 正在把这个主题写成三个情景…</strong><p>它正在看这段关系里的说话方式、共同记忆和分寸，让每一幕都具体到可以开口。</p></div></div>`
+      : p.sceneError ? `<div class="inline-alert inline-alert--info">${icon('alert', 17)}<span>${e(p.sceneError)}</span><button type="button" class="link-button" data-action="pick-theme" data-theme="${e(theme.id)}">再试一次 ${icon('refresh', 14)}</button></div>` : ''}
+      ${p.themeScenes.length ? `<div class="ai-scene-options">${p.themeScenes.map((s, i) => `<button type="button" class="ai-scene-option" data-action="use-generated-scene" data-index="${i}">
+        <span class="ai-scene-index"><small>SCENE 0${i + 1}</small>${icon(icons[i % icons.length], 19)}</span>
+        <span class="ai-scene-text">${e(s)}</span>
+        <span class="ai-scene-use">用这一幕开口 ${icon('arrowRight', 15)}</span>
+      </button>`).join('')}</div>` : ''}
+      <div class="practice-own-cue"><span>想照自己的情况来？</span><button type="button" class="link-button" data-action="write-own-scene">${icon('feather', 15)} 自己写情境 ${icon('arrowRight', 14)}</button></div>
+    </article>`;
+  }
+  function practiceComposeHtml(rel, p) {
+    const theme = practiceTheme(p.theme);
+    return `<article class="practice-form-card">
+      <div class="practice-compose-nav"><button type="button" class="link-button" data-action="practice-themes">${icon('arrowLeft', 14)} 换一个主题</button>${theme ? `<button type="button" class="link-button" data-action="practice-scenes-back">重新看「${e(theme.label)}」的 AI 情景</button>` : ''}</div>
+      <div class="practice-step-label"><span>03</span><div><strong>把这一幕，调成你的版本</strong><small>${theme ? `来自主题「${e(theme.label)}」` : '你自己写的情境'}。可以原样使用，也可以改得更贴近你的说法。</small></div></div>
+      <div class="field-group"><label for="practice-scene-input">这次想预演什么</label><textarea id="practice-scene-input" rows="4" maxlength="300" placeholder="例如：想拒绝朋友临时让你帮忙的请求，但不想让 TA 觉得你在疏远。">${e(p.scene)}</textarea><p class="field-hint">写得越具体，AI 越容易进入那个当下。</p></div>
+      <div class="practice-step-label"><span>04</span><div><strong>这一轮，想单独练哪一点？<em>可选</em></strong><small>留空也可以。一次只练一件小事，往往更清楚。</small></div></div>
+      <div class="field-group"><label class="sr-only" for="practice-focus-input">这一轮的练习焦点</label><textarea id="practice-focus-input" rows="2" maxlength="100" placeholder="例如：说出我的感受，而不是先指责对方">${e(p.focus)}</textarea></div>
+      <div class="practice-start-row"><button type="button" class="btn btn-primary btn-lg" data-action="start-practice" data-rel="${e(rel.id)}">${icon('message', 17)} 进入第一次排练 ${icon('arrowRight', 18)}</button><span>${icon('lock', 13)} 只有你与 AI 的模拟对话</span></div>
+    </article>`;
+  }
   function renderPracticeSetup(rel, p) {
     const target = targetOf(rel), cat = DR.taxonomy.getCategory(rel.category);
-    const scenes = practiceScenes(rel);
     const forgeMode = forgeModeOf(rel), forgeLabel = forgeModeLabel(forgeMode);
     const noKey = !store.getApiKey();
+    const step = p.setupStep === 'scene' || p.setupStep === 'compose' ? p.setupStep : 'theme';
     return `
       <a class="back-link" href="#/relation/${e(rel.id)}">${icon('arrowLeft', 15)} 返回 ${e(target.name)} 的关系档案</a>
       <section class="practice-head">
@@ -6089,14 +6272,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       ${noKey ? `<div class="inline-alert inline-alert--info">${icon('lock', 17)}<span>开始对话前，还需要配置你的 DeepSeek API Key。只在这台设备的浏览器里保存。</span><button type="button" class="link-button" data-action="goto-settings-modal">去设置 ${icon('arrowRight', 14)}</button></div>` : ''}
       ${p.error ? inlineAlert(p.error) : ''}
       <section class="practice-setup-grid">
-        <article class="practice-form-card">
-          <div class="practice-step-label"><span>01</span><div><strong>选一个你想预演的场景</strong><small>不知道选哪个也没关系，可以自己写。</small></div></div>
-          <div class="scene-options">${scenes.map((s, i) => `<button type="button" class="scene-option" data-action="fill-scene" data-text="${e(s)}"><span class="scene-radio"></span><span class="scene-copy"><small>SCENE 0${i + 1}</small><strong>${e(s)}</strong></span>${icon('arrowUpRight', 15)}</button>`).join('')}</div>
-          <div class="field-group"><label for="practice-scene-input">或者，把场景写成你自己的话</label><textarea id="practice-scene-input" rows="3" maxlength="300" placeholder="例如：想拒绝朋友临时让你帮忙的请求，但不想让 TA 觉得你在疏远。">${e(p.scene)}</textarea><p class="field-hint">写得越具体，AI 越容易进入那个当下。</p></div>
-          <div class="practice-step-label"><span>02</span><div><strong>这一轮，想单独练哪一点？<em>可选</em></strong><small>留空也可以。一次只练一件小事，往往更清楚。</small></div></div>
-          <div class="field-group"><label class="sr-only" for="practice-focus-input">这一轮的练习焦点</label><textarea id="practice-focus-input" rows="2" maxlength="100" placeholder="例如：说出我的感受，而不是先指责对方">${e(p.focus)}</textarea></div>
-          <div class="practice-start-row"><button type="button" class="btn btn-primary btn-lg" data-action="start-practice" data-rel="${e(rel.id)}">${icon('message', 17)} 进入第一次排练 ${icon('arrowRight', 18)}</button><span>${icon('lock', 13)} 只有你与 AI 的模拟对话</span></div>
-        </article>
+        ${step === 'theme' ? practiceThemeHtml(rel, p) : step === 'scene' ? practiceSceneHtml(rel, p) : practiceComposeHtml(rel, p)}
         <aside class="practice-side">
           <section class="practice-side-card practice-side-card--notice"><span class="practice-side-mark">${icon('sparkles', 20)}</span><h3>在敲门之前，先知道这些</h3><ul class="practice-bullets"><li><b>它不是 TA</b><span>${forgeMode === 'fusion' ? 'AI 会先按这份 persona-forge 历轮融合里的对方规则理解“TA 会怎么说话”，再结合累计的共同记忆生成回应；不代表实际本人会怎样回应。' : forgeMode === 'model' ? 'AI 会先按这份 persona-forge 深读里的对方规则理解“TA 会怎么说话”，再结合共同记忆生成回应；不代表实际本人会怎样回应。' : 'AI 会按从现有语气包整理的 persona-forge 轻量速写模拟“TA 会怎么说话”，再结合共同记忆生成回应；不代表实际本人会怎样回应。重新导入并分析后可升级为完整深读。'}</span></li><li><b>不必一次说得完美</b><span>卡住、说错、撤回都没关系，这里本来就是为了再试一次。</span></li><li><b>只有文字会被使用</b><span>本次对话会发送给 DeepSeek 用于生成回应与复盘，结束后结果保存在本机练习记录中。</span></li></ul></section>
           <section class="practice-side-card practice-side-card--tip"><span class="section-kicker">A TINY REMINDER</span><p>试着先说事实和感受，再提出一个小小的请求。<br><br>比如：“这周三次临时改时间，我有点被晾着的感觉。下次如果要改，能不能提前一天和我说？”</p></section>
@@ -6154,7 +6330,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   }
   function renderPracticeReviewing(rel) {
     const target = targetOf(rel);
-    return `<section class="review-loading"><div class="analysis-orbit analysis-orbit--small"><span></span><span></span><span></span><i>${icon('book', 26)}</i></div><h2>正在回看这轮对话…</h2><p>把刚才的每一句话重新放到灯下，看看哪里已经说得很清楚，哪里还可以换一种更容易被听见的说法。</p><div class="analysis-loading-tags"><span>把话说清</span><span>听见对方</span><span>说出感受</span><span>守住边界</span><span>留下下一步</span></div></section>`;
+    return `<section class="review-loading"><div class="analysis-orbit analysis-orbit--small"><span></span><span></span><span></span><i>${icon('book', 26)}</i></div><h2>正在回看这轮对话…</h2><p>把刚才的每一句话重新放到灯下，看看这一轮在 ICQ 的五个沟通域里，哪里已经说得清楚，哪里还可以再试一种说法。</p><div class="analysis-loading-tags">${DR.taxonomy.expressionDims.map(x => `<span>${e(x.label)}</span>`).join('')}</div></section>`;
   }
   function reviewDimensionMarkup(d) {
     return `<article class="review-dim">
@@ -6175,7 +6351,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
         <div class="review-hero-copy">${eyebrow('THE MORNING AFTER · 这一轮复盘')}<span class="review-with">你 × ${e(target.name)}（AI 模拟）</span><h1>${e(r.headline || '这一轮的你')}</h1><p>${e(r.summary || '这一轮已经说出口了。下面是一些具体、可观察的语言线索，供你带着温度回看。')}</p><div class="review-scene-tag">${icon('message', 14)} ${e(p.scene || '一次想开口的对话')}${p.focus ? `<span>只练：${e(p.focus)}</span>` : ''}</div></div>
       </section>
       ${p.saveError ? inlineAlert(p.saveError, 'info') : ''}
-      <section class="review-dims-section"><div class="section-head section-head--tight"><div><span class="section-kicker">FIVE SMALL MIRRORS</span><h2>五个表达维度，分别看见了什么</h2></div><span class="review-caution">不是给“你这个人”打分，只是一次言语行为的参考。</span></div><div class="review-dim-grid">${r.dimensions.map(reviewDimensionMarkup).join('')}</div></section>
+      <section class="review-dims-section"><div class="section-head section-head--tight"><div><span class="section-kicker">ICQ · FIVE DOMAINS</span><h2>ICQ 沟通能力雷达，这一轮看见了什么</h2></div><span class="review-caution">ICQ 五域行为观察，不是给“你这个人”打分；不是正式 ICQ 测验分数。</span></div><div class="review-dim-grid">${r.dimensions.map(reviewDimensionMarkup).join('')}</div></section>
       <div class="review-two-col">
         <section class="review-card review-card--strength"><div class="review-card-head"><span class="review-card-symbol">${icon('sparkles', 20)}</span><div><span class="section-kicker">WHAT WORKED</span><h2>这一轮，已经说得很好的地方</h2></div></div>${r.strengths && r.strengths.length ? r.strengths.map(s => `<div class="review-quote-block">${s.quoteValid ? `<blockquote>“${e(s.quote)}”</blockquote>` : '<span class="review-no-quote">这一轮没有留下可引用的原句</span>'}<p>${e(s.why)}</p></div>`).join('') : '<p class="muted">这一轮的话还不多，先记住：愿意开口，本身就是一个开始。</p>'}</section>
         <section class="review-card review-card--blind"><div class="review-card-head"><span class="review-card-symbol review-card-symbol--amber">${icon('heart', 20)}</span><div><span class="section-kicker">A SMALL SHIFT</span><h2>如果愿意，还可以换一种说法</h2></div></div>${r.blindspots && r.blindspots.length ? r.blindspots.map(s => `<div class="review-quote-block">${s.quoteValid ? `<blockquote>“${e(s.quote)}”</blockquote>` : ''}${s.why ? `<p>${e(s.why)}</p>` : ''}${s.suggest ? `<div class="review-suggest"><span>可以试试这样说</span><p>“${e(s.suggest)}”</p></div>` : ''}</div>`).join('') : '<p class="muted">这一轮暂时没有看到需要立刻调整的表达，保持这份清楚就好。</p>'}</section>
@@ -6281,6 +6457,8 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     const p = ui.practice; if (!p) return;
     const last = p.review || {};
     p.phase = 'setup'; p.focus = last.nextFocus || ''; p.messages = []; p.reveal = null; p.review = null; p.error = ''; p.busy = false; p.draft = ''; p.saveError = ''; p.savedSessionId = ''; p._run = (p._run || 0) + 1;
+    p._sceneRun = (p._sceneRun || 0) + 1; p.sceneLoading = false; p.sceneError = '';
+    p.setupStep = p.scene ? 'compose' : 'theme';
     render(); window.scrollTo(0, 0);
     const el = byId('practice-focus-input');
     if (el) setTimeout(() => el.focus({ preventScroll: true }), 80);
@@ -6290,7 +6468,8 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   function resetPracticeToSetup(p) {
     p.phase = 'setup'; p.messages = []; p.reveal = null; p.review = null; p.error = ''; p.busy = false;
     p.draft = ''; p.saveError = ''; p.savedSessionId = ''; p.startedAt = 0;
-    p._run = (p._run || 0) + 1;
+    p._run = (p._run || 0) + 1; p._sceneRun = (p._sceneRun || 0) + 1; p.sceneLoading = false; p.sceneError = '';
+    p.setupStep = p.scene ? 'compose' : 'theme';
     closeModal(); render(); window.scrollTo(0, 0);
   }
   function restartPractice() {
@@ -6303,6 +6482,41 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       confirmLabel: '清空这一轮，重新设置', cancelLabel: '继续这一轮', tone: 'primary',
       onConfirm: () => resetPracticeToSetup(p)
     });
+  }
+  function choosePracticeThemeAction(themeId) {
+    choosePracticeTheme(themeId);
+  }
+  function practiceThemesBack() {
+    const p = ui.practice; if (!p) return;
+    p._sceneRun = (p._sceneRun || 0) + 1; p.sceneLoading = false; p.setupStep = 'theme';
+    p.error = ''; p.sceneError = '';
+    render(); window.scrollTo(0, 0);
+  }
+  function practiceScenesBack() {
+    const p = ui.practice; if (!p || p.sceneLoading) return;
+    p.error = ''; p.sceneError = '';
+    if (!p.theme) { p.setupStep = 'theme'; render(); window.scrollTo(0, 0); return; }
+    const cached = p.sceneCache && Array.isArray(p.sceneCache[p.theme]) ? p.sceneCache[p.theme] : null;
+    if (cached && cached.length === 3) {
+      p.themeScenes = cached.slice(); p.setupStep = 'scene';
+      render(); window.scrollTo(0, 0); return;
+    }
+    p.setupStep = 'scene';
+    choosePracticeTheme(p.theme);
+  }
+  function useGeneratedScene(index) {
+    const p = ui.practice; if (!p) return;
+    const scene = p.themeScenes[index]; if (!scene) return;
+    p.scene = scene; p.error = ''; p.setupStep = 'compose';
+    render(); window.scrollTo(0, 0);
+  }
+  function writeOwnScene() {
+    const p = ui.practice; if (!p) return;
+    p._sceneRun = (p._sceneRun || 0) + 1; p.sceneLoading = false; p.sceneError = '';
+    p.setupStep = 'compose'; p.theme = ''; p.themeScenes = []; p.scene = ''; p.error = '';
+    render(); window.scrollTo(0, 0);
+    const el = byId('practice-scene-input');
+    if (el) setTimeout(() => el.focus({ preventScroll: true }), 80);
   }
   async function handleGenerateAdvice(who, dir) {
     if (ui.adviceBusy) return;
@@ -6697,13 +6911,11 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       case 'collision-same': commitImport(true); break;
       case 'collision-new': commitImport(false); break;
       case 'collision-cancel': closeModal(); break;
-      case 'fill-scene': {
-        const p = ui.practice; if (!p) break;
-        const input = byId('practice-scene-input'); if (input) { input.value = target.dataset.text || ''; p.scene = input.value; }
-        document.querySelectorAll('.scene-option').forEach(btn => btn.classList.toggle('is-selected', btn === target));
-        p.error = ''; if (input) input.focus({ preventScroll: true });
-        break;
-      }
+      case 'pick-theme': choosePracticeTheme(target.dataset.theme || ''); break;
+      case 'use-generated-scene': useGeneratedScene(Number(target.dataset.index)); break;
+      case 'write-own-scene': writeOwnScene(); break;
+      case 'practice-themes': practiceThemesBack(); break;
+      case 'practice-scenes-back': practiceScenesBack(); break;
       case 'start-practice': startPracticeFromSetup(); break;
       case 'restart-practice': restartPractice(); break;
       case 'send-message': sendPracticeMessage(); break;
