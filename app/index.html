@@ -4692,6 +4692,15 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     return String(input).replace(/\u200b/g, '').split(/\s+/u).filter(Boolean);
   }
 
+  /** A user writes one bubble per line; Enter adds the next pending bubble.
+      Blank lines are ignored and whitespace around a line is trimmed, while
+      spaces inside a bubble stay intact. */
+  function splitDraft(input) {
+    if (input == null) return [];
+    return String(input).replace(/\u200b/g, '').replace(/\r\n?/g, '\n')
+      .split('\n').map(line => line.trim()).filter(Boolean);
+  }
+
   function countChars(value) {
     return Array.from(String(value == null ? '' : value).replace(/\s+/g, '')).length;
   }
@@ -4706,7 +4715,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     return Math.max(PACE.minMs, Math.min(PACE.maxMs, Math.round(jittered)));
   }
 
-  DR.reply = { PACE, splitReply, delayForReply, countChars };
+  DR.reply = { PACE, splitReply, splitDraft, delayForReply, countChars };
 })(globalThis.DR = globalThis.DR || {});
 
 
@@ -6302,10 +6311,20 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
   function chatBubbleCount(messages) {
     return messages.reduce((count, m) => count + (m.role === 'assistant' ? Math.max(1, replyParts(m).length) : 1), 0);
   }
+  function roleHistory(messages) {
+    const merged = [];
+    for (const m of messages || []) {
+      const last = merged[merged.length - 1];
+      if (last && last.role === m.role) last.content += '\n' + (m.content || '');
+      else merged.push({ role: m.role, content: m.content || '' });
+    }
+    return merged;
+  }
   function renderPracticeChat(rel, p) {
     const target = targetOf(rel), self = selfOf(rel);
     const forgeLabel = forgeModeLabel(forgeModeOf(rel));
     const hasUser = p.messages.some(m => m.role === 'user');
+    const pendingCount = DR.reply.splitDraft(p.draft || '').length;
     return `
       <div class="chat-page">
         <div class="chat-topbar">
@@ -6322,8 +6341,8 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
         </section>
         <div class="chat-composer">
           <label class="sr-only" for="practice-draft">想对 ${e(target.name)} 说的话</label>
-          <textarea id="practice-draft" rows="2" maxlength="1600" placeholder="把想说的话，先试在这里说…（Ctrl + Enter 发送）" ${p.busy ? 'disabled' : ''}>${e(p.draft || '')}</textarea>
-          <div class="chat-composer-actions"><span class="chat-composer-hint">${icon('info', 13)} Enter 换行 · Ctrl + Enter 发送 · 不需要说得很完美</span><button type="button" class="btn btn-primary" data-action="send-message" ${p.busy ? 'disabled' : ''}>${p.busy ? '<span class="spinner spinner--light"></span> 等 TA 回应…' : `${icon('send', 16)} 发送`}</button></div>
+          <textarea id="practice-draft" rows="2" maxlength="1600" placeholder="第一句先试在这里…（换行 = 下一个泡泡 · Ctrl + Enter 发送整组）" ${p.busy ? 'disabled' : ''}>${e(p.draft || '')}</textarea>
+          <div class="chat-composer-actions"><span class="chat-composer-hint">${icon('info', 13)} <span id="chat-draft-count">${pendingCount > 1 ? `将连续发出 ${pendingCount} 个泡泡` : '每行一个泡泡'}</span> · Ctrl + Enter 发送 · 不需要说得很完美</span><button type="button" class="btn btn-primary" data-action="send-message" ${p.busy ? 'disabled' : ''}>${p.busy ? '<span class="spinner spinner--light"></span> 等 TA 回应…' : `${icon('send', 16)} 发送`}</button></div>
         </div>
         <div class="chat-under"><button type="button" class="link-button" data-action="finish-practice" ${p.busy || !hasUser ? 'disabled' : ''}>${icon('flag', 14)} 我想先结束这一轮，看看复盘</button><span>至少发出一句心里话，再一起来复盘。</span></div>
       </div>`;
@@ -6392,11 +6411,14 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     if (!requireKey()) return;
     const targetTone = safeTone(rel, 'target');
     const run = p._run;
+    const draftBubbles = DR.reply.splitDraft(p.draft || '');
+    const turnId = uid('turn');
+    const before = p.messages.length;
     p.draft = ''; p.error = ''; p.busy = true; p.reveal = null;
-    p.messages.push({ role: 'user', content: draft, at: Date.now() });
+    p.messages.push(...draftBubbles.map((content, index) => ({ role: 'user', content, at: Date.now(), turnId, turnIndex: index, turnSize: draftBubbles.length })));
     if (isCurrentPractice(p.relId)) { render(); scrollChatToBottom(); }
     try {
-      const reply = await DR.api.replyAsRole(store, rel, targetTone, p.scene, p.focus, p.messages.map(m => ({ role: m.role, content: m.content })));
+      const reply = await DR.api.replyAsRole(store, rel, targetTone, p.scene, p.focus, roleHistory(p.messages));
       if (ui.practice !== p || p._run !== run || p.phase !== 'chat') return;
       const parts = DR.reply.splitReply(reply);
       if (!parts.length) throw new Error('AI 这次没有返回可显示的文字，请再试一次。');
@@ -6412,8 +6434,7 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       }
     } catch (err) {
       if (ui.practice !== p || p._run !== run || p.phase !== 'chat') return;
-      const last = p.messages[p.messages.length - 1];
-      if (last && last.role === 'user' && last.content === draft) p.messages.pop();
+      p.messages.length = before;
       p.reveal = null; p.busy = false; p.draft = draft; p.error = err && err.message ? err.message : 'AI 暂时没有回应。你的这句话还在输入框里，稍后可以再发一次。';
       if (isCurrentPractice(p.relId)) render();
       openError('这一句暂时没有等到回应', err, { hint: '你刚才写的这句话还在输入框里；检查网络或 API 设置后，可以重新发送。', settings: true });
@@ -6428,12 +6449,12 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
     p.phase = 'reviewing'; p.error = ''; p.reveal = null;
     if (isCurrentPractice(p.relId)) { render(); window.scrollTo(0, 0); }
     try {
-      const raw = await DR.api.reviewConversation(store, rel, p.scene, p.messages.map(m => ({ role: m.role, content: m.content })), p.focus);
+      const raw = await DR.api.reviewConversation(store, rel, p.scene, roleHistory(p.messages), p.focus);
       if (ui.practice !== p || p._run !== run || p.phase !== 'reviewing') return;
       const review = DR.analysis.normalizeReview(raw, p.messages);
       const sid = uid('ses');
       p.review = review; p.phase = 'review'; p.busy = false; p.savedSessionId = sid; p.saveError = '';
-      store.state.sessions.unshift({ id: sid, relationshipId: rel.id, createdAt: Date.now(), scene: p.scene, focus: p.focus, messages: p.messages.map(m => ({ role: m.role, content: m.content, ...(Array.isArray(m.parts) ? { parts: m.parts.slice() } : {}) })), review });
+      store.state.sessions.unshift({ id: sid, relationshipId: rel.id, createdAt: Date.now(), scene: p.scene, focus: p.focus, messages: p.messages.map(m => ({ role: m.role, content: m.content, ...(Array.isArray(m.parts) ? { parts: m.parts.slice() } : {}), ...(m.turnId ? { turnId: m.turnId, turnIndex: m.turnIndex, turnSize: m.turnSize } : {}) })), review });
       try { store.save(); }
       catch (saveErr) { p.saveError = '这一轮复盘已经生成，但没能保存到本机练习记录：' + (saveErr && saveErr.message ? saveErr.message : '浏览器存储空间可能不足。'); }
       if (isCurrentPractice(p.relId)) { render(); window.scrollTo(0, 0); }
@@ -6954,7 +6975,12 @@ input:disabled, textarea:disabled, select:disabled { background: #f1ebde; color:
       return;
     }
     if (target.id === 'masked-transcript') { const w = ui.importWizard; if (w) w.masked = target.value; return; }
-    if (target.id === 'practice-draft') { const p = ui.practice; if (p) p.draft = target.value; return; }
+    if (target.id === 'practice-draft') {
+      const p = ui.practice; if (p) p.draft = target.value;
+      const draftCount = byId('chat-draft-count');
+      if (draftCount) { const n = DR.reply.splitDraft(target.value).length; draftCount.textContent = n > 1 ? `将连续发出 ${n} 个泡泡` : '每行一个泡泡'; }
+      return;
+    }
     if (target.id === 'practice-scene-input') { const p = ui.practice; if (p) { p.scene = target.value; p.error = ''; } return; }
     if (target.id === 'practice-focus-input') { const p = ui.practice; if (p) p.focus = target.value; return; }
     if (target.id === 'role-name-self') { const w = ui.importWizard; if (w) w.nicknames.self = target.value.slice(0, 20); return; }
